@@ -8,6 +8,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amatic+SC:wght@400;700&family=Quicksand:wght@400;500;600;700&display=swap">
     <link rel="stylesheet" href="estilos.css">
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>
 <body>
     <header>
@@ -24,7 +25,6 @@
                 <li><a href="menu.html">Menú</a></li>
                 <li><a href="actividades.html">Experiencias</a></li>
                 <li><a href="contacto.html">Reservas y contacto</a></li>
-                <li><a href="admin.html">Admin</a></li>
             </ul>
         </nav>
     </header>
@@ -45,11 +45,11 @@
 
                 <div class="bloque-como-llegar">
                     <h2>¿Cómo llegar?</h2>
-                    <p><strong>📍 Dirección:</strong> Bogotá, Colombia (Chapinero). Calle 71 # 11-12, Quinta Camacho.</p>
+                    <p><strong>📍 Dirección:</strong> <span data-config="direccion">Bogotá, Colombia (Chapinero). Calle 71 # 11-12, Quinta Camacho.</span></p>
                     <p><strong>Horario:</strong></p>
-                    <p><strong>Lunes a domingos:</strong> 09:00 AM – 8:00 PM</p>
-                    <p><strong>Festivos entre semana:</strong> 11:00 AM – 8:00 PM</p>
-                    <a href="https://www.google.com/maps/place/El+Jard%C3%ADn+del+T%C3%A9+-+Quinta+Camacho/@4.6566023,-74.0596281,17z/data=!4m7!3m6!1s0x8e3f91671d221c93:0x9432e3e3e0ce7391!8m2!3d4.6566023!4d-74.0596281!10e1!16s%2Fg%2F11ng6lbdtq?entry=ttu" target="_blank" rel="noopener" class="boton-mapa">Google Maps</a>
+                    <p data-config="horario_semana">Lunes a domingos: 09:00 AM – 8:00 PM</p>
+                    <p data-config="horario_festivos">Festivos entre semana: 11:00 AM – 8:00 PM</p>
+                    <a href="https://www.google.com/maps/place/El+Jard%C3%ADn+del+T%C3%A9+-+Quinta+Camacho/@4.6566023,-74.0596281,17z" data-config-href="mapa_url" target="_blank" rel="noopener" class="boton-mapa">Google Maps</a>
                 </div>
             </div>
             <img src="imagenes/nosotros.jpeg" alt="Logo de El Jardín del Té y letrero de neón" class="historia-imagen" loading="lazy">
@@ -60,9 +60,11 @@
         <nav class="pie-enlaces" aria-label="Enlaces del pie de página">
             <a href="pqrs.html">PQRS</a>
             <a href="empleo.html">Trabaja con nosotros</a>
+            <a href="politica-datos.html">Política de datos</a>
         </nav>
         <p>© 2026 El Jardín del Té. Todos los derechos reservados. Aquí brillamos bonito.</p>
     </footer>
+    <script src="conexion.js"></script>
     <script src="logica.js"></script>
 </body>
 </html>

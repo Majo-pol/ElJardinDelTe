@@ -20,6 +20,12 @@
 
 /* VARIABLES DE COLOR */
 :root {
+    /* Le avisa al navegador que esta página tiene tema claro Y oscuro.
+       Es lo que hace que Chrome en Android deje de oscurecer el sitio
+       por su cuenta, y que las casillas, los desplegables y la barra
+       de scroll se pinten solos del color que toca. */
+    color-scheme: light dark;
+
     /* Paleta oficial de la marca */
     --verde-pistacho: #B6CB78;   /* acento, frescura */
     --rosa-porcelana: #F2E5E2;   /* fondo suave */
@@ -39,12 +45,169 @@
     --terracota-fuerte: #A85238;
     --texto-suave:      #6B6257;
     --linea-tenue:      #E7DDD4;
+    --dorado:           #F3B947;
 
     --fuente-titulos: 'Amatic SC', cursive;
     --fuente-cuerpo:  'Quicksand', 'Segoe UI', Tahoma, sans-serif;
 
     --transicion-suave: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+
+    /* ------------------------------------------------------------
+       VARIABLES POR FUNCIÓN (no por color)
+
+       Las de arriba dicen QUÉ color es; estas dicen PARA QUÉ sirve.
+       La diferencia importa para el modo oscuro: --verde-oscuro se
+       usaba a la vez como color de letra y como fondo de los paneles
+       verdes, y de noche esos dos tienen que ir en direcciones
+       contrarias — la letra se aclara y el panel se oscurece. Con un
+       solo nombre era imposible.
+
+       Los valores de aquí abajo son EXACTAMENTE los que ya tenía el
+       sitio, así que de día no cambia nada. Lo único que se mueve es
+       el bloque de modo oscuro que está después.
+       ------------------------------------------------------------ */
+
+    /* superficies */
+    --fondo-pagina:       #FFF9F2;
+    --fondo-header:       #FFF9F2;
+    --fondo-tarjeta:      #FFFFFF;
+    --fondo-suave:        #F2E5E2;   /* fondos rosados suaves */
+    --fondo-campo:        #FFF9F2;   /* casillas de formulario */
+    --superficie-oscura:  #2F3A24;   /* paneles verdes y pie */
+
+    /* letra */
+    --texto-principal:    #2F3A24;
+    --texto-secundario:   #6B6257;
+    --texto-claro:        #FFF9F2;   /* letra clara sobre panel verde */
+    --texto-blanco:       #FFFFFF;
+    --texto-sobre-claro:  #2F3A24;   /* letra sobre dorado/pistacho/rosa:
+                                        esos fondos NO cambian de noche,
+                                        así que esta letra tampoco */
+    --borde:              #E7DDD4;
+
+    /* acentos que de noche tienen que aclararse para poder leerse */
+    --acento-lectura:     #A85238;   /* precios, errores */
+    --acento-exito:       #507843;   /* confirmaciones */
+
+    /* botones */
+    --boton-fondo:        #2F3A24;
+    --boton-texto:        #FFF9F2;
+    --boton-fondo-hover:  #FFF9F2;
+    --boton-texto-hover:  #2F3A24;
+    --wa-fondo:           #1B7D45;
+
+    /* sombras y velos */
     --sombra-suave: 0 6px 18px rgba(47, 58, 36, 0.07);
+    --sombra-panel: 0 18px 40px rgba(47, 58, 36, 0.22);
+    --sombra-barra: 0 2px 14px rgba(47, 58, 36, 0.22);
+    --velo-hero-1:  rgba(47, 58, 36, 0.58);
+    --velo-hero-2:  rgba(47, 58, 36, 0.62);
+}
+
+/* ================================================================
+   MODO OSCURO
+
+   color-scheme es la línea más importante de todo este bloque.
+   Sin ella, Chrome en Android ve una página que no declara tema
+   oscuro y la oscurece él mismo invirtiendo los colores a la
+   fuerza: por eso el sitio se veía con los verdes apagados, la
+   barra de arriba blanca y los botones de otro color. Al declarar
+   que la página sabe manejar los dos temas, Chrome deja de meter
+   mano y respeta estos colores. De paso, las casillas, el menú
+   desplegable y la barra de scroll salen oscuros por su cuenta.
+
+   La paleta no se inventa de cero: los cinco colores de la marca
+   son claros, y sobre un fondo oscuro por fin lucen. El dorado, el
+   pistacho y la terracota pasan a ser los protagonistas, que es
+   justo lo que no podían ser sobre el marfil.
+
+   El fondo no es negro sino un verde casi negro (#141A11): el negro
+   puro con letra blanca cansa la vista, y un verde profundo mantiene
+   la idea del jardín de noche.
+   ================================================================ */
+@media (prefers-color-scheme: dark) {
+    :root {
+        /* superficies: cada una un paso más clara que la anterior,
+           que es lo que da sensación de profundidad sin usar sombras
+           (una sombra negra sobre fondo negro no se ve). */
+        --fondo-pagina:       #141A11;
+        --fondo-header:       #1C2318;
+        --fondo-tarjeta:      #1E2619;
+        --fondo-suave:        #2A3320;
+        --fondo-campo:        #28311F;
+        --superficie-oscura:  #232C1C;
+
+        /* letra: blanco cálido, no blanco puro — brilla menos */
+        --texto-principal:    #EDE7DC;   /* 14.4:1 sobre el fondo */
+        --texto-secundario:   #AEA596;   /*  7.3:1 */
+        --texto-claro:        #EDE7DC;
+        --texto-blanco:       #F5F1E8;
+        --texto-sobre-claro:  #17200F;   /* sigue oscuro, a propósito */
+        --borde:              #39422F;
+
+        --acento-lectura:     #D88A76;   /*  5.8:1 sobre la tarjeta */
+        --acento-exito:       #B6CB78;   /*  8.8:1 */
+
+        /* de noche el botón se invierte: claro sobre fondo oscuro */
+        --boton-fondo:        #B6CB78;
+        --boton-texto:        #17200F;
+        --boton-fondo-hover:  #F3B947;
+        --boton-texto-hover:  #17200F;
+        --wa-fondo:           #25D366;
+
+        --sombra-suave: 0 6px 18px rgba(0, 0, 0, 0.45);
+        --sombra-panel: 0 18px 40px rgba(0, 0, 0, 0.55);
+        --sombra-barra: 0 2px 14px rgba(0, 0, 0, 0.5);
+
+        /* el velo de la portada se oscurece para que la foto no
+           quede más brillante que el resto de la página */
+        --velo-hero-1:  rgba(10, 14, 8, 0.64);
+        --velo-hero-2:  rgba(10, 14, 8, 0.72);
+    }
+
+    /* El logo es tinta oscura sobre fondo blanco. En modo claro el
+       mix-blend-mode: multiply le borra el blanco contra la barra
+       marfil; sobre un fondo oscuro ese mismo truco lo borraría a él.
+       Así que de noche se le quita la mezcla y se le pone su propia
+       tarjetica clara. */
+    .logo-img {
+        mix-blend-mode: normal;
+        background-color: var(--texto-principal);
+        border-radius: 8px;
+        padding: 3px 5px;
+    }
+
+    /* Las fotos a todo brillo encandilan sobre fondo oscuro.
+       Un punto menos de brillo las integra sin desteñirlas. */
+    .tarjeta-imagen,
+    .actividad-imagen,
+    .carrusel-img,
+    .historia-imagen {
+        filter: brightness(0.88);
+    }
+
+    /* La terracota fuerte sobre fondo oscuro da 2.2:1 y no se lee;
+       estos dos botones pasan a la terracota clara con letra oscura. */
+    .boton-red:hover,
+    .boton-libro:hover {
+        background-color: var(--terracota);
+        color: var(--texto-sobre-claro);
+    }
+
+    /* Los fondos translúcidos de los mensajes se calculan sobre
+       blanco; sobre fondo oscuro quedan lavados. */
+    .mensaje-formulario.exito {
+        background-color: rgba(182, 203, 120, 0.14);
+    }
+
+    .mensaje-formulario.error {
+        background-color: rgba(216, 138, 118, 0.14);
+    }
+
+    /* El velo del menú desplegable en celular */
+    nav ul li {
+        border-top-color: var(--borde);
+    }
 }
 
 * {
@@ -59,8 +222,8 @@ html {
 }
 
 body {
-    background-color: var(--marfil);
-    color: var(--verde-oscuro);
+    background-color: var(--fondo-pagina);
+    color: var(--texto-principal);
     line-height: 1.6;
     overflow-x: hidden;
 }
@@ -97,15 +260,15 @@ header {
     top: 0;
     left: 0;
     width: 100%;
-    background-color: var(--marfil);
+    background-color: var(--fondo-header);
     backdrop-filter: blur(10px);
-    color: var(--verde-oscuro);
+    color: var(--texto-principal);
     display: flex;
     justify-content: space-between;
     align-items: center;
     padding: 0.8rem 5%;
     z-index: 1000;
-    box-shadow: 0 2px 14px rgba(47, 58, 36, 0.22);
+    box-shadow: var(--sombra-barra);
     gap: 15px;
 }
 
@@ -117,7 +280,7 @@ header {
     font-size: 2.1rem;
     font-weight: 700;
     letter-spacing: 0.5px;
-    color: var(--verde-oscuro);
+    color: var(--texto-principal);
     cursor: pointer;
     white-space: nowrap;
     line-height: 1.1;
@@ -143,7 +306,7 @@ nav ul {
 }
 
 nav ul li a {
-    color: var(--verde-oscuro);
+    color: var(--texto-principal);
     text-decoration: none;
     font-weight: 600;
     font-size: 0.92rem;
@@ -170,9 +333,9 @@ header button:focus-visible {
 .menu-boton {
     display: none;
     background: none;
-    border: 2px solid var(--marfil);
+    border: 2px solid var(--texto-principal);
     border-radius: 8px;
-    color: var(--marfil);
+    color: var(--texto-principal);
     font-size: 1.5rem;
     line-height: 1;
     padding: 4px 10px;
@@ -185,7 +348,7 @@ header button:focus-visible {
     /* La capa de color va encima de la foto para que el texto se lea.
        Sin ella, el letrero de neón compite con el título. */
     background:
-        linear-gradient(rgba(47, 58, 36, 0.58), rgba(47, 58, 36, 0.62)),
+        linear-gradient(var(--velo-hero-1), var(--velo-hero-2)),
         url('imagenes/portada-inicio.jpg') no-repeat center center/cover;
     display: flex;
     flex-direction: column;
@@ -220,8 +383,8 @@ header button:focus-visible {
 
 .boton-primario {
     display: inline-block;
-    background-color: var(--verde-oscuro);
-    color: var(--marfil);
+    background-color: var(--boton-fondo);
+    color: var(--boton-texto);
     padding: 13px 34px;
     border: none;
     border-radius: 30px;
@@ -233,8 +396,8 @@ header button:focus-visible {
 }
 
 .boton-primario:hover {
-    background-color: var(--marfil);
-    color: var(--verde-oscuro);
+    background-color: var(--boton-fondo-hover);
+    color: var(--boton-texto-hover);
     transform: translateY(-2px);
     box-shadow: 0 6px 14px rgba(47, 58, 36, 0.2);
 }
@@ -257,7 +420,7 @@ header button:focus-visible {
     font-size: clamp(2.4rem, 5vw, 3.4rem);
     font-weight: 700;
     line-height: 1.1;
-    color: var(--verde-oscuro);
+    color: var(--texto-principal);
     margin-bottom: 45px;
     position: relative;
 }
@@ -289,7 +452,7 @@ header button:focus-visible {
 }
 
 .tarjeta-producto {
-    background: #FFFFFF;
+    background: var(--fondo-tarjeta);
     border-radius: 14px;
     overflow: hidden;
     box-shadow: var(--sombra-suave);
@@ -307,7 +470,7 @@ header button:focus-visible {
     height: 210px;
     width: 100%;
     object-fit: cover;
-    background-color: var(--rosa-porcelana);
+    background-color: var(--fondo-suave);
 }
 
 .tarjeta-contenido {
@@ -319,14 +482,14 @@ header button:focus-visible {
 }
 
 .tarjeta-contenido h3 {
-    color: var(--verde-oscuro);
+    color: var(--texto-principal);
     margin-bottom: 10px;
     font-size: 1.25rem;
     font-weight: 700;
 }
 
 .tarjeta-contenido p {
-    color: var(--texto-suave);
+    color: var(--texto-secundario);
     font-size: 0.95rem;
     margin-bottom: 15px;
 }
@@ -337,20 +500,20 @@ header button:focus-visible {
     align-items: center;
     gap: 10px;
     flex-wrap: wrap;
-    border-top: 1px solid var(--linea-tenue);
+    border-top: 1px solid var(--borde);
     padding-top: 12px;
 }
 
 .precio {
     font-size: 1.25rem;
     font-weight: 700;
-    color: var(--terracota-fuerte);
+    color: var(--acento-lectura);
 }
 
 .etiqueta-sitio {
     font-size: 0.82rem;
     background-color: var(--verde-pistacho);
-    color: var(--verde-oscuro);
+    color: var(--texto-sobre-claro);
     padding: 5px 12px;
     border-radius: 20px;
     font-weight: 600;
@@ -359,12 +522,12 @@ header button:focus-visible {
 /* ACERCA DE NOSOTROS, MENÚ Y ACTIVIDADES */
 /* ACERCA DE NOSOTROS */
 .seccion-historia {
-    background-color: var(--verde-oscuro);
-    color: var(--marfil);
+    background-color: var(--superficie-oscura);
+    color: var(--texto-claro);
     padding: 55px 45px;
     border-radius: 18px;
     border-left: 8px solid var(--dorado);
-    box-shadow: 0 18px 40px rgba(47, 58, 36, 0.22);
+    box-shadow: var(--sombra-panel);
     display: flex;
     flex-wrap: wrap;
     gap: 40px;
@@ -372,7 +535,7 @@ header button:focus-visible {
 }
 
 .seccion-historia .seccion-titulo {
-    color: var(--marfil);
+    color: var(--texto-claro);
 }
 
 .seccion-historia .seccion-titulo::after {
@@ -390,7 +553,7 @@ header button:focus-visible {
 }
 
 .historia-texto strong {
-    color: #FFFFFF;
+    color: var(--texto-blanco);
 }
 
 .historia-texto h3 {
@@ -420,7 +583,7 @@ header button:focus-visible {
     display: inline-block;
     margin-top: 15px;
     background-color: var(--rosa-pastel);
-    color: var(--verde-oscuro);
+    color: var(--texto-sobre-claro);
     text-decoration: none;
     padding: 10px 24px;
     border-radius: 20px;
@@ -431,7 +594,7 @@ header button:focus-visible {
 
 .boton-mapa:hover {
     background-color: var(--dorado);
-    color: var(--verde-oscuro);
+    color: var(--texto-sobre-claro);
 }
 /* MENÚ DE BEBIDAS Y COMIDAS */
 
@@ -442,14 +605,14 @@ header button:focus-visible {
 }
 
 .menu-categoria {
-    background: #FFFFFF;
+    background: var(--fondo-tarjeta);
     padding: 30px;
     border-radius: 14px;
     box-shadow: var(--sombra-suave);
 }
 
 .menu-categoria h3 {
-    color: var(--verde-oscuro);
+    color: var(--texto-principal);
     border-bottom: 2px solid var(--verde-pistacho);
     padding-bottom: 10px;
     margin-bottom: 20px;
@@ -465,11 +628,11 @@ header button:focus-visible {
     justify-content: space-between;
     gap: 14px;
     padding: 12px 0;
-    border-bottom: 1px dashed var(--linea-tenue);
+    border-bottom: 1px dashed var(--borde);
 }
 
 .lista-menu li strong {
-    color: var(--terracota-fuerte);
+    color: var(--acento-lectura);
     white-space: nowrap;
 }
 
@@ -481,7 +644,7 @@ header button:focus-visible {
 }
 
 .tarjeta-actividad {
-    background: #FFFFFF;
+    background: var(--fondo-tarjeta);
     border-radius: 14px;
     border-left: 5px solid var(--verde-pistacho);
     box-shadow: var(--sombra-suave);
@@ -496,7 +659,7 @@ header button:focus-visible {
     width: 100%;
     height: 170px;
     object-fit: cover;
-    background-color: var(--rosa-porcelana);
+    background-color: var(--fondo-suave);
 }
 
 .actividad-cuerpo {
@@ -511,7 +674,7 @@ header button:focus-visible {
 .fecha-evento {
     display: inline-block;
     background: var(--dorado);
-    color: var(--verde-oscuro);
+    color: var(--texto-sobre-claro);
     padding: 4px 12px;
     border-radius: 20px;
     font-size: 0.82rem;
@@ -521,17 +684,17 @@ header button:focus-visible {
 
 .tarjeta-actividad h3 {
     font-size: 1.2rem;
-    color: var(--verde-oscuro);
+    color: var(--texto-principal);
 }
 
 .tarjeta-actividad p {
-    color: var(--texto-suave);
+    color: var(--texto-secundario);
     font-size: 0.95rem;
 }
 
 .boton-actividad-wa {
-    background-color: var(--verde-oscuro);
-    color: #FFFFFF;
+    background-color: var(--boton-fondo);
+    color: var(--boton-texto);
     border: none;
     padding: 11px 16px;
     border-radius: 8px;
@@ -543,7 +706,7 @@ header button:focus-visible {
 }
 
 .boton-actividad-wa:hover {
-    background-color: #1B7D45; /* verde de WhatsApp, oscurecido para que el texto blanco se lea */
+    background-color: var(--wa-fondo); /* verde de WhatsApp, oscurecido para que el texto blanco se lea */
     transform: translateY(-2px);
 }
 
@@ -551,7 +714,7 @@ header button:focus-visible {
 .formulario-reserva {
     max-width: 600px;
     margin: 0 auto;
-    background: #FFFFFF;
+    background: var(--fondo-tarjeta);
     padding: 35px;
     border-radius: 14px;
     display: flex;
@@ -563,7 +726,7 @@ header button:focus-visible {
 .formulario-reserva label {
     font-weight: 600;
     font-size: 0.9rem;
-    color: var(--verde-oscuro);
+    color: var(--texto-principal);
     margin-bottom: -8px;
 }
 
@@ -571,21 +734,21 @@ header button:focus-visible {
 .formulario-reserva select,
 .formulario-reserva textarea {
     padding: 12px;
-    border: 1px solid var(--linea-tenue);
+    border: 1px solid var(--borde);
     border-radius: 8px;
     font-size: 1rem;
-    background-color: var(--marfil);
-    color: var(--verde-oscuro);
+    background-color: var(--fondo-campo);
+    color: var(--texto-principal);
 }
 
 .formulario-reserva input::placeholder,
 .formulario-reserva textarea::placeholder {
-    color: var(--texto-suave);
+    color: var(--texto-secundario);
 }
 
 .seccion-redes {
     text-align: center;
-    background-color: var(--verde-oscuro);
+    background-color: var(--superficie-oscura);
     padding: 50px 30px;
     border-radius: 18px;
 }
@@ -616,7 +779,7 @@ header button:focus-visible {
 
 .boton-red {
     background-color: var(--rosa-pastel);
-    color: var(--verde-oscuro);
+    color: var(--texto-sobre-claro);
     text-decoration: none;
     padding: 12px 24px;
     border-radius: 30px;
@@ -631,8 +794,8 @@ header button:focus-visible {
 }
 
 footer {
-    background-color: var(--verde-oscuro);
-    color: var(--marfil);
+    background-color: var(--superficie-oscura);
+    color: var(--texto-claro);
     text-align: center;
     padding: 40px 20px;
     margin-top: 80px;
@@ -673,7 +836,7 @@ footer a:focus-visible {
     max-width: 620px;
     margin: -25px auto 35px;
     text-align: center;
-    color: var(--texto-suave);
+    color: var(--texto-secundario);
 }
 
 /* Casilla de autorización de datos: la casilla a la izquierda y el
@@ -686,7 +849,7 @@ footer a:focus-visible {
     font-weight: 500 !important;
     font-size: 0.88rem !important;
     line-height: 1.45;
-    color: var(--texto-suave) !important;
+    color: var(--texto-secundario) !important;
     margin-bottom: 0 !important;
     cursor: pointer;
 }
@@ -712,7 +875,7 @@ footer a:focus-visible {
     font-family: var(--fuente-cuerpo);
     font-weight: 700;
     font-size: 0.85rem;
-    color: #FFFFFF;
+    color: var(--texto-blanco);
     background-color: var(--verde-oliva);
     border: none;
     border-radius: 6px;
@@ -735,14 +898,14 @@ footer a:focus-visible {
 }
 
 .mensaje-formulario.exito {
-    color: var(--verde-oliva);
+    color: var(--acento-exito);
     background-color: rgba(182, 203, 120, 0.22);
     border-radius: 10px;
     padding: 14px 16px;
 }
 
 .mensaje-formulario.error {
-    color: var(--terracota-fuerte);
+    color: var(--acento-lectura);
     background-color: rgba(216, 138, 118, 0.18);
     border-radius: 10px;
     padding: 14px 16px;
@@ -763,22 +926,22 @@ footer a:focus-visible {
    ========================================== */
 .nota-admin {
     font-size: 0.85rem;
-    color: var(--texto-suave);
+    color: var(--texto-secundario);
     margin-bottom: 14px;
 }
 
 .tarjeta-solicitud {
-    border: 1px solid var(--linea-tenue);
+    border: 1px solid var(--borde);
     border-radius: 10px;
     padding: 12px 14px;
     margin-bottom: 10px;
-    background-color: var(--marfil);
+    background-color: var(--fondo-campo);
 }
 
 .tarjeta-solicitud summary {
     cursor: pointer;
     font-size: 0.93rem;
-    color: var(--verde-oscuro);
+    color: var(--texto-principal);
     display: flex;
     flex-direction: column;
     gap: 2px;
@@ -787,12 +950,12 @@ footer a:focus-visible {
 .tarjeta-solicitud[open] summary {
     margin-bottom: 12px;
     padding-bottom: 10px;
-    border-bottom: 1px dashed var(--linea-tenue);
+    border-bottom: 1px dashed var(--borde);
 }
 
 .solicitud-meta {
     font-size: 0.78rem;
-    color: var(--texto-suave);
+    color: var(--texto-secundario);
     font-weight: 500;
 }
 
@@ -808,7 +971,7 @@ footer a:focus-visible {
 .solicitud-mensaje {
     white-space: pre-line;
     overflow-wrap: anywhere;
-    background-color: var(--rosa-porcelana);
+    background-color: var(--fondo-suave);
     border-radius: 8px;
     padding: 10px 12px;
     margin: 10px 0 12px;
@@ -818,7 +981,7 @@ footer a:focus-visible {
     position: fixed;
     bottom: 20px;
     right: 20px;
-    background-color: var(--verde-oscuro);
+    background-color: var(--superficie-oscura);
     color: var(--dorado);
     padding: 12px 24px;
     border-radius: 8px;
@@ -846,7 +1009,7 @@ footer a:focus-visible {
     overflow: hidden;
     border-radius: 18px;
     box-shadow: var(--sombra-suave);
-    background-color: #FFFFFF;
+    background-color: var(--fondo-tarjeta);
 }
 
 .carrusel-track-container {
@@ -886,7 +1049,7 @@ footer a:focus-visible {
 }
 
 .carrusel-btn:hover {
-    background-color: var(--verde-oscuro);
+    background-color: var(--superficie-oscura);
     transform: translateY(-50%) scale(1.06);
 }
 
@@ -1033,7 +1196,7 @@ footer a:focus-visible {
     padding: 5px;
     font-size: 0.85rem;
     text-overflow: ellipsis;
-    border: 1px solid #ccc;
+    border: 1px solid var(--borde);
     border-radius: 4px;
 }
 
@@ -1056,8 +1219,8 @@ footer a:focus-visible {
 }
 
 .pestana-btn {
-    background-color: var(--rosa-porcelana);
-    color: var(--verde-oscuro);
+    background-color: var(--fondo-suave);
+    color: var(--texto-principal);
     border: 2px solid transparent;
     padding: 10px 18px;
     border-radius: 25px;
@@ -1072,15 +1235,15 @@ footer a:focus-visible {
 }
 
 .pestana-btn.activa {
-    background-color: var(--verde-oscuro);
-    color: var(--marfil);
+    background-color: var(--boton-fondo);
+    color: var(--boton-texto);
     box-shadow: 0 4px 10px rgba(47, 58, 36, 0.2);
 }
 
 .libro-menu {
     max-width: 780px;
     margin: 0 auto;
-    background: #FFFFFF;
+    background: var(--fondo-tarjeta);
     border-radius: 18px;
     padding: 40px 45px 30px;
     /* Efecto de lomo de libro a la izquierda y hojas a la derecha */
@@ -1126,12 +1289,12 @@ footer a:focus-visible {
 .pagina-encabezado h3 {
     font-family: var(--fuente-titulos);
     font-size: 2.1rem;
-    color: var(--verde-oscuro);
+    color: var(--texto-principal);
 }
 
 .pagina-encabezado span {
     font-size: 0.85rem;
-    color: var(--texto-suave);
+    color: var(--texto-secundario);
     font-style: italic;
 }
 
@@ -1141,13 +1304,13 @@ footer a:focus-visible {
     align-items: center;
     margin-top: 30px;
     padding-top: 20px;
-    border-top: 1px solid var(--linea-tenue);
+    border-top: 1px solid var(--borde);
     gap: 10px;
 }
 
 .boton-libro {
-    background-color: var(--rosa-porcelana);
-    color: var(--verde-oscuro);
+    background-color: var(--fondo-suave);
+    color: var(--texto-principal);
     border: none;
     padding: 9px 18px;
     border-radius: 20px;
@@ -1158,12 +1321,12 @@ footer a:focus-visible {
 
 .boton-libro:hover {
     background-color: var(--terracota-fuerte);
-    color: #FFFFFF;
+    color: var(--texto-blanco);
 }
 
 .indicador-pagina {
     font-weight: 700;
-    color: var(--texto-suave);
+    color: var(--texto-secundario);
     font-size: 0.92rem;
 }
 
@@ -1189,8 +1352,8 @@ footer a:focus-visible {
 }
 
 .diapo-tab {
-    background-color: var(--rosa-porcelana);
-    color: var(--verde-oscuro);
+    background-color: var(--fondo-suave);
+    color: var(--texto-principal);
     border: 2px solid transparent;
     padding: 10px 20px;
     border-radius: 30px;
@@ -1205,14 +1368,14 @@ footer a:focus-visible {
 }
 
 .diapo-tab.activa {
-    background-color: var(--verde-oscuro);
-    color: var(--marfil);
+    background-color: var(--boton-fondo);
+    color: var(--boton-texto);
     box-shadow: 0 4px 12px rgba(47, 58, 36, 0.2);
 }
 
 .diapositiva-admin {
     display: none;
-    background: #FFFFFF;
+    background: var(--fondo-tarjeta);
     border-radius: 18px;
     padding: 32px;
     border-top: 6px solid var(--verde-pistacho);
@@ -1232,18 +1395,18 @@ footer a:focus-visible {
 .diapo-encabezado {
     margin-bottom: 24px;
     padding-bottom: 14px;
-    border-bottom: 2px solid var(--rosa-porcelana);
+    border-bottom: 2px solid var(--borde);
 }
 
 .diapo-encabezado h3 {
     font-family: var(--fuente-titulos);
     font-size: 2.3rem;
-    color: var(--verde-oscuro);
+    color: var(--texto-principal);
     line-height: 1.1;
 }
 
 .diapo-encabezado p {
-    color: var(--texto-suave);
+    color: var(--texto-secundario);
     font-size: 0.95rem;
     margin-top: 4px;
 }
@@ -1256,7 +1419,7 @@ footer a:focus-visible {
 }
 
 .caja-vista-previa {
-    background-color: var(--marfil);
+    background-color: var(--fondo-campo);
     border: 2px dashed var(--verde-pistacho);
     border-radius: 16px;
     padding: 22px;
@@ -1266,8 +1429,8 @@ footer a:focus-visible {
 
 .etiqueta-previa {
     display: inline-block;
-    background-color: var(--verde-oscuro);
-    color: var(--marfil);
+    background-color: var(--boton-fondo);
+    color: var(--boton-texto);
     font-size: 0.78rem;
     font-weight: 700;
     text-transform: uppercase;
@@ -1279,13 +1442,13 @@ footer a:focus-visible {
 
 .previa-nota {
     font-size: 0.82rem;
-    color: var(--texto-suave);
+    color: var(--texto-secundario);
     margin-top: 12px;
     text-align: center;
 }
 
 .previa-hoja-menu {
-    background: #FFFFFF;
+    background: var(--fondo-tarjeta);
     border-radius: 14px;
     padding: 20px;
     border-left: 8px solid var(--verde-pistacho);
@@ -1295,7 +1458,7 @@ footer a:focus-visible {
 .previa-hoja-menu h4 {
     font-family: var(--fuente-titulos);
     font-size: 1.9rem;
-    color: var(--verde-oscuro);
+    color: var(--texto-principal);
     border-bottom: 2px solid var(--verde-pistacho);
     padding-bottom: 6px;
     margin-bottom: 14px;
@@ -1307,17 +1470,17 @@ footer a:focus-visible {
     align-items: baseline;
     gap: 12px;
     padding: 8px 0;
-    border-bottom: 1px dashed var(--linea-tenue);
+    border-bottom: 1px dashed var(--borde);
 }
 
 .fila-menu-previa small {
     display: block;
-    color: var(--texto-suave);
+    color: var(--texto-secundario);
     font-size: 0.82rem;
 }
 
 .fila-menu-previa strong {
-    color: var(--verde-oliva);
+    color: var(--acento-exito);
     white-space: nowrap;
     font-size: 1.05rem;
 }
@@ -1325,12 +1488,12 @@ footer a:focus-visible {
 .admin-lista-bloque {
     margin-top: 32px;
     padding-top: 24px;
-    border-top: 2px solid var(--linea-tenue);
+    border-top: 2px solid var(--borde);
 }
 
 .admin-lista-bloque h4 {
     font-size: 1.15rem;
-    color: var(--verde-oscuro);
+    color: var(--texto-principal);
     margin-bottom: 14px;
 }
 
@@ -1340,7 +1503,7 @@ footer a:focus-visible {
     align-items: center;
     gap: 12px;
     padding: 12px 14px;
-    background: var(--marfil);
+    background: var(--fondo-campo);
     border-radius: 10px;
     margin-bottom: 8px;
     flex-wrap: wrap;
@@ -1363,12 +1526,12 @@ footer a:focus-visible {
 
 .btn-mini-editar {
     background-color: var(--dorado);
-    color: var(--verde-oscuro);
+    color: var(--texto-sobre-claro);
 }
 
 .btn-mini-borrar {
-    background-color: var(--rosa-porcelana);
-    color: var(--terracota-fuerte);
+    background-color: var(--fondo-suave);
+    color: var(--acento-lectura);
 }
 
 .btn-mini:hover {
@@ -1383,8 +1546,8 @@ footer a:focus-visible {
 }
 
 .btn-cancelar {
-    background-color: var(--rosa-porcelana);
-    color: var(--verde-oscuro);
+    background-color: var(--fondo-suave);
+    color: var(--texto-principal);
     border: none;
     padding: 12px 22px;
     border-radius: 30px;
@@ -1399,7 +1562,7 @@ footer a:focus-visible {
     align-items: center;
     margin-top: 24px;
     padding: 16px 20px;
-    background: #FFFFFF;
+    background: var(--fondo-tarjeta);
     border-radius: 14px;
     box-shadow: var(--sombra-suave);
 }
@@ -1415,16 +1578,16 @@ footer a:focus-visible {
 .filtro-categoria-admin select {
     padding: 8px 12px;
     border-radius: 8px;
-    border: 1px solid var(--linea-tenue);
-    background: var(--marfil);
+    border: 1px solid var(--borde);
+    background: var(--fondo-campo);
     font-weight: 600;
 }
 
 .filtro-categoria-admin input {
     padding: 8px 14px;
     border-radius: 8px;
-    border: 1px solid var(--linea-tenue);
-    background: var(--marfil);
+    border: 1px solid var(--borde);
+    background: var(--fondo-campo);
     font-size: 0.92rem;
     flex: 1;
     min-width: 210px;
@@ -1448,7 +1611,7 @@ footer a:focus-visible {
     aspect-ratio: 16 / 9;
     border-radius: 14px;
     overflow: hidden;
-    background-color: #FFFFFF;
+    background-color: var(--fondo-tarjeta);
     box-shadow: var(--sombra-suave);
 }
 
@@ -1466,7 +1629,7 @@ footer a:focus-visible {
 }
 
 .tarjeta-miniatura-admin {
-    background: var(--marfil);
+    background: var(--fondo-campo);
     border-radius: 12px;
     overflow: hidden;
     box-shadow: var(--sombra-suave);
@@ -1490,6 +1653,426 @@ footer a:focus-visible {
 
 .tarjeta-miniatura-pie span {
     font-size: 0.85rem;
-    color: var(--verde-oscuro);
+    color: var(--texto-principal);
     font-weight: 600;
+}
+/* ==========================================================
+   BUSCADOR DEL MENÚ
+   ========================================================== */
+.buscador-menu {
+    position: relative;
+    max-width: 520px;
+    margin: -25px auto 10px;
+}
+
+.buscador-menu input[type="search"] {
+    width: 100%;
+    padding: 13px 44px 13px 18px;
+    border: 2px solid var(--borde);
+    border-radius: 30px;
+    font-size: 1rem;
+    font-family: var(--fuente-cuerpo);
+    background-color: var(--fondo-campo);
+    color: var(--texto-principal);
+}
+
+.buscador-menu input[type="search"]:focus {
+    border-color: var(--verde-pistacho);
+    outline: none;
+}
+
+/* El navegador dibuja su propia equis en los campos de búsqueda,
+   pero en Firefox no existe y en Safari es diminuta. Se quita la
+   del sistema y se pone una propia, igual en todos. */
+.buscador-menu input[type="search"]::-webkit-search-cancel-button {
+    -webkit-appearance: none;
+    appearance: none;
+}
+
+.btn-limpiar-busqueda {
+    position: absolute;
+    right: 8px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 30px;
+    height: 30px;
+    border: none;
+    border-radius: 50%;
+    background-color: var(--fondo-suave);
+    color: var(--texto-principal);
+    font-size: 0.9rem;
+    cursor: pointer;
+    line-height: 1;
+}
+
+.aviso-busqueda {
+    text-align: center;
+    font-size: 0.88rem;
+    color: var(--texto-secundario);
+    margin-bottom: 18px;
+    min-height: 1.2em;
+}
+
+.resultados-menu {
+    max-width: 760px;
+    margin: 0 auto;
+    background-color: var(--fondo-tarjeta);
+    border-radius: 14px;
+    padding: 10px 26px 20px;
+    box-shadow: var(--sombra-suave);
+}
+
+.origen-resultado {
+    display: block;
+    font-size: 0.76rem;
+    color: var(--texto-secundario);
+    margin-top: 2px;
+}
+
+.sin-resultados {
+    text-align: center;
+    color: var(--texto-secundario);
+    padding: 24px 10px;
+}
+
+/* ==========================================================
+   FRANJAS DE HORARIO Y CUPOS
+   ========================================================== */
+.bloque-franjas {
+    margin-top: 14px;
+}
+
+.titulo-franjas {
+    font-weight: 700;
+    font-size: 0.82rem;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--texto-secundario);
+    margin-bottom: 8px;
+}
+
+.sin-franjas {
+    font-size: 0.88rem;
+    color: var(--texto-secundario);
+    margin-bottom: 12px;
+}
+
+.lista-franjas {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+/* Cada franja es un <button>: así se puede usar con el teclado y
+   los lectores de pantalla la anuncian como algo pulsable, cosa
+   que un <div> con onclick no hace. */
+.franja {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 4px 12px;
+    width: 100%;
+    text-align: left;
+    padding: 11px 14px;
+    border: 1.5px solid var(--borde);
+    border-radius: 10px;
+    background-color: var(--fondo-campo);
+    font-family: var(--fuente-cuerpo);
+    font-size: 0.92rem;
+    color: var(--texto-principal);
+    cursor: pointer;
+    transition: var(--transicion-suave);
+}
+
+.franja:hover:not(:disabled) {
+    border-color: var(--verde-pistacho);
+    transform: translateX(3px);
+}
+
+.franja:disabled,
+.franja.agotada {
+    cursor: not-allowed;
+    opacity: 0.55;
+}
+
+.franja-cuando {
+    font-weight: 600;
+}
+
+.franja-cupos {
+    font-size: 0.8rem;
+    font-weight: 700;
+    padding: 3px 10px;
+    border-radius: 20px;
+    background-color: var(--verde-pistacho);
+    color: var(--texto-sobre-claro);
+    white-space: nowrap;
+}
+
+/* Cuando quedan pocos cupos cambia el color, pero el texto también
+   dice "¡Último cupo!": el color solo no puede llevar el mensaje. */
+.franja-cupos.pocos {
+    background-color: var(--dorado);
+}
+
+.franja.agotada .franja-cupos {
+    background-color: var(--borde);
+    color: var(--texto-secundario);
+}
+
+.franja-nota {
+    flex-basis: 100%;
+    font-size: 0.78rem;
+    color: var(--texto-secundario);
+}
+
+/* ==========================================================
+   PANEL PARA PEDIR CUPO
+   ========================================================== */
+.fondo-panel {
+    position: fixed;
+    inset: 0;
+    background-color: rgba(10, 14, 8, 0.72);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    z-index: 3000;
+    overflow-y: auto;
+}
+
+.panel-cupo {
+    background-color: var(--fondo-tarjeta);
+    border-radius: 18px;
+    padding: 28px;
+    width: 100%;
+    max-width: 480px;
+    max-height: 90vh;
+    overflow-y: auto;
+    box-shadow: var(--sombra-panel);
+}
+
+.panel-cupo h3 {
+    font-family: var(--fuente-titulos);
+    font-size: 2rem;
+    color: var(--texto-principal);
+    line-height: 1.1;
+}
+
+.panel-cuando {
+    color: var(--texto-secundario);
+    font-size: 0.92rem;
+    margin-bottom: 4px;
+}
+
+.panel-cupos {
+    font-weight: 700;
+    color: var(--acento-exito);
+    margin-bottom: 16px;
+}
+
+.formulario-cupo {
+    box-shadow: none;
+    padding: 0;
+    max-width: none;
+    background: transparent;
+}
+
+.acciones-panel {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.acciones-panel .boton-primario {
+    flex: 1;
+    text-align: center;
+}
+
+/* Mientras el panel está abierto, el fondo no se desplaza:
+   si no, al hacer scroll se mueve la página de atrás. */
+body.sin-scroll {
+    overflow: hidden;
+}
+
+/* ==========================================================
+   AÑADIDOS DEL PANEL DE ADMIN
+   ========================================================== */
+.fila-doble {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+}
+
+.fila-doble label {
+    display: block;
+    margin-bottom: 6px;
+}
+
+.fila-doble input {
+    width: 100%;
+}
+
+.acciones-fila-admin {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+    align-items: center;
+}
+
+.fila-categoria-nueva {
+    display: grid;
+    grid-template-columns: 64px 1fr 1.4fr auto;
+    gap: 8px;
+    align-items: center;
+    margin-bottom: 16px;
+}
+
+.fila-categoria-nueva input {
+    padding: 10px 12px;
+    border: 1px solid var(--borde);
+    border-radius: 8px;
+    background-color: var(--fondo-campo);
+    color: var(--texto-principal);
+    font-family: var(--fuente-cuerpo);
+    font-size: 0.92rem;
+    min-width: 0;
+}
+
+.fila-categoria-nueva .boton-primario {
+    padding: 10px 18px;
+    font-size: 0.88rem;
+    white-space: nowrap;
+}
+
+.campo-config {
+    width: 100%;
+    padding: 11px 13px;
+    border: 1px solid var(--borde);
+    border-radius: 8px;
+    background-color: var(--fondo-campo);
+    color: var(--texto-principal);
+    font-family: var(--fuente-cuerpo);
+    font-size: 0.95rem;
+    margin-bottom: 14px;
+    resize: vertical;
+}
+
+#campos-configuracion label {
+    display: block;
+    font-weight: 600;
+    font-size: 0.88rem;
+    color: var(--texto-principal);
+    margin-bottom: 5px;
+}
+
+@media (max-width: 600px) {
+    .fila-doble,
+    .fila-categoria-nueva {
+        grid-template-columns: 1fr;
+    }
+
+    .panel-cupo {
+        padding: 22px 18px;
+    }
+
+    .franja {
+        font-size: 0.88rem;
+    }
+}
+
+/* ==========================================================
+   PÁGINA DE LA POLÍTICA DE DATOS
+   Texto largo para leer: columna angosta (unos 70 caracteres
+   por renglón) y renglones separados, que es lo que hace que
+   un documento así no canse.
+   ========================================================== */
+.documento-legal {
+    max-width: 68ch;
+    margin: 0 auto;
+    background-color: var(--fondo-tarjeta);
+    border-radius: 16px;
+    padding: 40px 42px 46px;
+    box-shadow: var(--sombra-suave);
+    line-height: 1.75;
+}
+
+.documento-vigencia {
+    font-size: 0.82rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--texto-secundario);
+    padding-bottom: 16px;
+    margin-bottom: 26px;
+    border-bottom: 1px solid var(--borde);
+}
+
+.documento-legal h3 {
+    font-size: 1.12rem;
+    color: var(--texto-principal);
+    margin: 32px 0 10px;
+}
+
+.documento-legal h3:first-of-type {
+    margin-top: 0;
+}
+
+.documento-legal h4 {
+    font-size: 0.98rem;
+    color: var(--acento-exito);
+    margin-bottom: 8px;
+}
+
+.documento-legal p {
+    margin-bottom: 14px;
+}
+
+.documento-legal a {
+    color: var(--acento-lectura);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+/* Cada bloque de "qué pedimos / para qué" va enmarcado, para que
+   se distinga de un vistazo de qué formulario habla. */
+.tabla-legal {
+    background-color: var(--fondo-suave);
+    border-radius: 12px;
+    padding: 18px 22px 8px;
+    margin: 0 0 14px;
+}
+
+.tabla-legal p {
+    font-size: 0.93rem;
+    margin-bottom: 10px;
+}
+
+.lista-legal {
+    margin: 0 0 16px 22px;
+}
+
+.lista-legal li {
+    margin-bottom: 8px;
+}
+
+.nota-legal {
+    font-size: 0.86rem;
+    color: var(--texto-secundario);
+    border-top: 1px solid var(--borde);
+    padding-top: 18px;
+    margin-top: 30px;
+}
+
+/* El enlace dentro de la casilla de autorización */
+.campo-casilla a {
+    color: var(--acento-lectura);
+    text-decoration: underline;
+}
+
+@media (max-width: 600px) {
+    .documento-legal {
+        padding: 26px 20px 30px;
+    }
 }

@@ -1,0 +1,10 @@
+# El Jardín del Té
+# El panel de administración no debe salir en los buscadores.
+# Esto es una petición, no un candado: lo que de verdad protege los
+# datos es el ingreso con contraseña y las políticas de la base de
+# datos. Esto solo evita que la página aparezca en Google.
+
+User-agent: *
+Disallow: /admin.html
+
+Sitemap: /sitemap.xml

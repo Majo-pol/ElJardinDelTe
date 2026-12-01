@@ -4,6 +4,10 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Panel Administrador | El Jardín del Té</title>
+    <!-- Que Google no muestre esta página en sus resultados. No es
+         una protección (quien sepa la dirección entra igual), pero
+         evita que el panel salga buscando "El Jardín del Té". -->
+    <meta name="robots" content="noindex, nofollow">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amatic+SC:wght@400;700&family=Quicksand:wght@400;500;600;700&display=swap">
@@ -36,7 +40,7 @@
                 <input type="password" id="password-admin" placeholder="••••••••" required>
 
                 <button type="submit" class="boton-primario">Iniciar Sesión</button>
-                <p id="error-login" style="color: #A85238; font-weight: 700; text-align: center;"></p>
+                <p id="error-login" style="color: var(--acento-lectura); font-weight: 700; text-align: center;"></p>
             </form>
         </section>
 
@@ -50,6 +54,9 @@
                 <button type="button" class="diapo-tab" data-diapo="2">3. Menú</button>
                 <button type="button" class="diapo-tab" data-diapo="3">4. Buzón (PQRS / Empleo)</button>
                 <button type="button" class="diapo-tab" data-diapo="4">5. Carrusel del Salón</button>
+                <button type="button" class="diapo-tab" data-diapo="5">6. Franjas y Cupos</button>
+                <button type="button" class="diapo-tab" data-diapo="6">7. Solicitudes de Cupo</button>
+                <button type="button" class="diapo-tab" data-diapo="7">8. Datos de Contacto</button>
             </div>
 
             <!-- DIAPOSITIVA 1: PRODUCTOS DESTACADOS -->
@@ -164,12 +171,7 @@
                 <div class="admin-editor-grid">
                     <form id="form-nuevo-menu" class="formulario-reserva" style="margin: 0; padding: 0; box-shadow: none;">
                         <label for="menu-categoria">Página del menú</label>
-                        <select id="menu-categoria" required>
-                            <option value="Tés e Infusiones">Tés e Infusiones</option>
-                            <option value="Cafés y Latte">Cafés y Latte</option>
-                            <option value="Fríos y Cacao">Fríos y Cacao</option>
-                            <option value="Brunch y Postres">Brunch y Postres</option>
-                        </select>
+                        <select id="menu-categoria" required></select>
 
                         <label for="menu-nombre">Nombre del producto</label>
                         <input type="text" id="menu-nombre" required placeholder="Ej: Té Chai con Leche de Almendras">
@@ -203,14 +205,23 @@
                 </div>
 
                 <div class="admin-lista-bloque">
+                    <h4 style="margin: 0 0 4px;">Secciones (hojas) del menú</h4>
+                    <p class="nota-admin">Cada sección es una hoja del librito. Puedes agregar las que quieras.</p>
+                    <form id="form-nueva-categoria" class="fila-categoria-nueva">
+                        <input type="text" id="cat-emoji" maxlength="4" placeholder="🍰" aria-label="Emoji de la sección">
+                        <input type="text" id="cat-nombre" required placeholder="Nombre de la sección (ej: Tortas)" aria-label="Nombre de la sección">
+                        <input type="text" id="cat-subtitulo" placeholder="Subtítulo que sale en la hoja (opcional)" aria-label="Subtítulo">
+                        <button type="submit" class="boton-primario">Agregar sección</button>
+                    </form>
+                    <div id="lista-admin-categorias"></div>
+                    <p class="mensaje-formulario" id="categoria-resultado"></p>
+                </div>
+
+                <div class="admin-lista-bloque">
                     <div class="filtro-categoria-admin">
                         <h4 style="margin: 0;">Ítems actuales del menú:</h4>
                         <select id="filtro-menu-admin">
                             <option value="Todas">Ver todas las categorías</option>
-                            <option value="Tés e Infusiones">Tés e Infusiones</option>
-                            <option value="Cafés y Latte">Cafés y Latte</option>
-                            <option value="Fríos y Cacao">Fríos y Cacao</option>
-                            <option value="Brunch y Postres">Brunch y Postres</option>
                         </select>
                         <input
                             type="search"
@@ -230,13 +241,13 @@
                 </div>
 
                 <div class="menu-columnas">
-                    <div class="menu-categoria" style="box-shadow: none; background: var(--marfil);">
+                    <div class="menu-categoria" style="box-shadow: none; background: var(--fondo-campo);">
                         <h3>PQRS recibidas</h3>
                         <p class="nota-admin" id="contador-pqrs">Cargando...</p>
                         <div id="lista-admin-pqrs"></div>
                     </div>
 
-                    <div class="menu-categoria" style="box-shadow: none; background: var(--marfil);">
+                    <div class="menu-categoria" style="box-shadow: none; background: var(--fondo-campo);">
                         <h3>Postulaciones de empleo</h3>
                         <p class="nota-admin" id="contador-postulaciones">Cargando...</p>
                         <div id="lista-admin-postulaciones"></div>
@@ -288,6 +299,107 @@
                 <button type="button" id="diapo-prev" class="boton-libro">← Diapositiva anterior</button>
                 <span id="diapo-indicador" class="indicador-pagina">Diapositiva 1 de 4</span>
                 <button type="button" id="diapo-next" class="boton-libro">Siguiente diapositiva →</button>
+            </div>
+            <!-- DIAPOSITIVA 6: FRANJAS Y CUPOS -->
+            <div class="diapositiva-admin" data-diapo="5">
+                <div class="diapo-encabezado">
+                    <h3>Paso 6: Franjas de Horario y Cupos</h3>
+                    <p>Publica las fechas de cada experiencia con su hora y cuántas personas caben. El cliente solo ve las fechas que crees aquí.</p>
+                </div>
+
+                <div class="admin-editor-grid">
+                    <form id="form-nueva-sesion" class="formulario-reserva" style="margin: 0; padding: 0; box-shadow: none;">
+                        <label for="sesion-actividad">Experiencia</label>
+                        <select id="sesion-actividad" required></select>
+
+                        <label for="sesion-fecha">Fecha</label>
+                        <input type="date" id="sesion-fecha" required>
+
+                        <div class="fila-doble">
+                            <div>
+                                <label for="sesion-inicio">Hora de inicio</label>
+                                <input type="time" id="sesion-inicio" required>
+                            </div>
+                            <div>
+                                <label for="sesion-fin">Hora de fin (opcional)</label>
+                                <input type="time" id="sesion-fin">
+                            </div>
+                        </div>
+
+                        <label for="sesion-cupo">Cupos disponibles</label>
+                        <input type="number" id="sesion-cupo" min="1" max="200" value="10" required>
+
+                        <label for="sesion-nota">Nota para el cliente (opcional)</label>
+                        <input type="text" id="sesion-nota" placeholder="Ej: Incluye materiales · Llegar 10 min antes">
+
+                        <div class="acciones-form-admin">
+                            <button type="submit" id="btn-submit-sesion" class="boton-primario">Publicar fecha</button>
+                            <button type="button" id="btn-cancelar-sesion" class="btn-cancelar">Cancelar edición</button>
+                        </div>
+                        <p class="mensaje-formulario" id="sesion-resultado"></p>
+                    </form>
+
+                    <div class="caja-vista-previa">
+                        <span class="etiqueta-previa">Así la verá el cliente</span>
+                        <div class="previa-hoja-menu">
+                            <h4 id="prev-sesion-actividad">Experiencia</h4>
+                            <div class="franja" style="pointer-events:none;">
+                                <span class="franja-cuando" id="prev-sesion-cuando">Escoge fecha y hora</span>
+                                <span class="franja-cupos" id="prev-sesion-cupos">10 cupos</span>
+                            </div>
+                        </div>
+                        <p class="previa-nota">Cuando se llenen los cupos, la fecha aparece como “Sin cupos” y deja de poderse reservar.</p>
+                    </div>
+                </div>
+
+                <div class="admin-lista-bloque">
+                    <div class="filtro-categoria-admin">
+                        <h4 style="margin: 0;">Fechas publicadas:</h4>
+                        <select id="filtro-sesiones-admin">
+                            <option value="proximas">Solo próximas</option>
+                            <option value="todas">Todas (incluye pasadas)</option>
+                        </select>
+                    </div>
+                    <div id="lista-admin-sesiones"></div>
+                </div>
+            </div>
+
+            <!-- DIAPOSITIVA 7: SOLICITUDES DE CUPO -->
+            <div class="diapositiva-admin" data-diapo="6">
+                <div class="diapo-encabezado">
+                    <h3>Paso 7: Solicitudes de Cupo</h3>
+                    <p>Las solicitudes llegan como pendientes y <strong>no descuentan cupo todavía</strong>. El cupo se reserva de verdad cuando tú confirmas aquí.</p>
+                </div>
+
+                <div class="admin-lista-bloque">
+                    <div class="filtro-categoria-admin">
+                        <h4 style="margin: 0;">Solicitudes:</h4>
+                        <select id="filtro-reservas-admin">
+                            <option value="pendiente">Sin responder</option>
+                            <option value="confirmada">Confirmadas</option>
+                            <option value="cancelada">Canceladas</option>
+                            <option value="todas">Todas</option>
+                        </select>
+                    </div>
+                    <p class="nota-admin" id="contador-reservas">Cargando...</p>
+                    <div id="lista-admin-reservas"></div>
+                </div>
+            </div>
+
+            <!-- DIAPOSITIVA 8: DATOS DE CONTACTO -->
+            <div class="diapositiva-admin" data-diapo="7">
+                <div class="diapo-encabezado">
+                    <h3>Paso 8: Datos de Contacto del Sitio</h3>
+                    <p>Dirección, horarios, WhatsApp y redes. Lo que cambies aquí se actualiza en todas las páginas del sitio.</p>
+                </div>
+
+                <form id="form-configuracion" class="formulario-reserva" style="box-shadow: none;">
+                    <div id="campos-configuracion"></div>
+                    <div class="acciones-form-admin">
+                        <button type="submit" class="boton-primario" id="btn-guardar-config">Guardar cambios</button>
+                    </div>
+                    <p class="mensaje-formulario" id="config-resultado"></p>
+                </form>
             </div>
         </section>
     </main>

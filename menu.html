@@ -24,7 +24,6 @@
                 <li><a href="menu.html">Menú</a></li>
                 <li><a href="actividades.html">Experiencias</a></li>
                 <li><a href="contacto.html">Reservas y contacto</a></li>
-                <li><a href="admin.html">Admin</a></li>
             </ul>
         </nav>
     </header>
@@ -33,8 +32,22 @@
         <section id="menu" class="seccion-bloque">
             <h2 class="seccion-titulo">Nuestra Carta en Mesa</h2>
 
+            <!-- Buscador: filtra entre TODAS las hojas del librito,
+                 no solo la que está abierta. -->
+            <div class="buscador-menu">
+                <input type="search" id="buscar-menu" aria-label="Buscar en el menú"
+                       placeholder="Buscar en el menú… (ej: matcha, waffle, chai)"
+                       autocomplete="off" spellcheck="false">
+                <button type="button" id="limpiar-busqueda" class="btn-limpiar-busqueda"
+                        hidden aria-label="Limpiar búsqueda">✕</button>
+            </div>
+            <p class="aviso-busqueda" id="aviso-busqueda" role="status" aria-live="polite"></p>
+
+            <!-- Mientras se busca, esto reemplaza al librito -->
+            <div class="resultados-menu" id="resultados-menu" hidden></div>
+
             <!-- Separadores / Pestañas del Librito -->
-            <div class="libro-pestanas">
+            <div class="libro-pestanas" id="libro-pestanas">
                 <button class="pestana-btn activa" data-pagina="0">🍵 1. Tés e Infusiones</button>
                 <button class="pestana-btn" data-pagina="1">☕ 2. Cafés y Latte</button>
                 <button class="pestana-btn" data-pagina="2">🧊 3. Fríos y Cacao</button>
@@ -42,7 +55,7 @@
             </div>
 
             <!-- Contenedor del Librito -->
-            <div class="libro-menu">
+            <div class="libro-menu" id="libro-menu">
 
                 <!-- PÁGINA 1: Tés e Infusiones en Agua o Tetera -->
                 <div class="pagina-libro activa">
@@ -240,6 +253,7 @@
         <nav class="pie-enlaces" aria-label="Enlaces del pie de página">
             <a href="pqrs.html">PQRS</a>
             <a href="empleo.html">Trabaja con nosotros</a>
+            <a href="politica-datos.html">Política de datos</a>
         </nav>
         <p>© 2026 El Jardín del Té. Todos los derechos reservados. Aquí brillamos bonito.</p>
     </footer>
