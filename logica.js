@@ -532,6 +532,48 @@
     }
 
     // ========================================================
+    //  DIAGNÓSTICO DE ERRORES DE LA BASE DE DATOS
+    //
+    //  Antes, cuando algo fallaba al guardar, la persona veía
+    //  "no pudimos, intenta más tarde" y nadie se enteraba del
+    //  motivo real. Eso ya nos costó semanas de formularios que
+    //  no guardaban nada sin que se notara.
+    //
+    //  Ahora el motivo real queda en la consola del navegador
+    //  (F12), y los dos errores que de verdad pasan en un
+    //  proyecto nuevo tienen su propio mensaje.
+    // ========================================================
+    function explicarError(donde, error) {
+        console.error('[El Jardín del Té] Falló ' + donde + ':', error);
+
+        if (!error) return 'No pudimos guardar. Intenta de nuevo en un momento.';
+
+        const codigo = error.code || '';
+        const texto = (error.message || '') + ' ' + (error.details || '');
+
+        // La tabla no existe todavía: falta correr el script SQL
+        if (codigo === 'PGRST205' || codigo === '42P01' ||
+            texto.indexOf('schema cache') !== -1 ||
+            texto.indexOf('does not exist') !== -1) {
+            return 'Esta sección todavía no está configurada en la base de datos. ' +
+                   'Avísale al equipo del café (falta correr el script de Supabase).';
+        }
+
+        // La tabla existe pero las políticas no dejan escribir
+        if (codigo === '42501' || texto.indexOf('row-level security') !== -1) {
+            return 'No tenemos permiso para guardar esto. Avísale al equipo del café ' +
+                   '(faltan los permisos de la tabla en Supabase).';
+        }
+
+        // Sin internet o el servicio caído
+        if (texto.indexOf('Failed to fetch') !== -1 || texto.indexOf('NetworkError') !== -1) {
+            return 'No hay conexión con el servidor. Revisa tu internet e intenta otra vez.';
+        }
+
+        return 'No pudimos guardar tu solicitud. Intenta de nuevo en un momento.';
+    }
+
+    // ========================================================
     //  PQRS
     // ========================================================
 
@@ -593,7 +635,7 @@
 
             if (error) {
                 responderEnFormulario('pqrs-resultado',
-                    'No pudimos radicar tu solicitud. Intenta de nuevo en un momento.', 'error');
+                    explicarError('radicar la PQRS', error), 'error');
                 return;
             }
 
@@ -673,6 +715,7 @@
             if (errorArchivo) {
                 boton.disabled = false;
                 boton.textContent = 'Enviar postulación';
+                console.error('[El Jardín del Té] Falló subir la hoja de vida:', errorArchivo);
                 responderEnFormulario('empleo-resultado',
                     'No pudimos subir tu hoja de vida. Revisa que sea PDF o Word y que pese menos de 5 MB.', 'error');
                 return;
@@ -699,7 +742,7 @@
             if (errorDatos) {
                 await clienteSupabase.storage.from('hojas-de-vida').remove([ruta]);
                 responderEnFormulario('empleo-resultado',
-                    'No pudimos guardar tu postulación. Intenta de nuevo en un momento.', 'error');
+                    explicarError('guardar la postulación', errorDatos), 'error');
                 return;
             }
 
@@ -1377,7 +1420,7 @@
         boton.textContent = 'Pedir mi cupo';
 
         if (error) {
-            decir('No pudimos registrar tu solicitud. Intenta de nuevo en un momento.', 'error');
+            decir(explicarError('registrar la solicitud de cupo', error), 'error');
             return;
         }
 
