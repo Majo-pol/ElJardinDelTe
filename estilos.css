@@ -5,25 +5,8 @@
    requerimientos de la marca.
    ========================================================== */
 
-/* TIPOGRAFÍAS DE LA MARCA
-   Amatic SC es la manuscrita condensada que pide el documento para
-   el logotipo. Las otras dos opciones aprobadas son Patrick Hand y
-   The Girl Next Door: para cambiarlas se toca el <link> de index.html
-   y la variable --fuente-titulos de aquí abajo.
-   Quicksand es la de cuerpo de texto: redondeada y legible, va con
-   la personalidad delicada de la marca.
-
-   Las fuentes se cargan desde index.html con <link> y no con @import
-   porque @import frena el dibujado de la página: el navegador tiene
-   que bajar y leer este archivo antes de enterarse de que además
-   necesita las fuentes. */
-
 /* VARIABLES DE COLOR */
 :root {
-    /* Le avisa al navegador que esta página tiene tema claro Y oscuro.
-       Es lo que hace que Chrome en Android deje de oscurecer el sitio
-       por su cuenta, y que las casillas, los desplegables y la barra
-       de scroll se pinten solos del color que toca. */
     color-scheme: light dark;
 
     /* Paleta oficial de la marca */
@@ -34,13 +17,7 @@
     --marfil:         #FFF9F2;   /* neutro, fondos */
     --verde-oliva:    #507843;
 
-    /* Tonos derivados.
-       El documento no define un color de texto, y los cinco de la
-       marca son todos claros: sobre blanco, la terracota apenas da
-       2.7:1 de contraste y no se puede leer. Así que se derivan dos
-       tonos oscuros de la misma familia:
-         --verde-oscuro    texto y fondos oscuros (11.5:1 sobre marfil)
-         --terracota-fuerte botones con texto blanco (5.3:1) */
+    /* Tonos derivados */
     --verde-oscuro:     #2F3A24;
     --terracota-fuerte: #A85238;
     --texto-suave:      #6B6257;
@@ -54,17 +31,6 @@
 
     /* ------------------------------------------------------------
        VARIABLES POR FUNCIÓN (no por color)
-
-       Las de arriba dicen QUÉ color es; estas dicen PARA QUÉ sirve.
-       La diferencia importa para el modo oscuro: --verde-oscuro se
-       usaba a la vez como color de letra y como fondo de los paneles
-       verdes, y de noche esos dos tienen que ir en direcciones
-       contrarias — la letra se aclara y el panel se oscurece. Con un
-       solo nombre era imposible.
-
-       Los valores de aquí abajo son EXACTAMENTE los que ya tenía el
-       sitio, así que de día no cambia nada. Lo único que se mueve es
-       el bloque de modo oscuro que está después.
        ------------------------------------------------------------ */
 
     /* superficies */
@@ -80,12 +46,10 @@
     --texto-secundario:   #6B6257;
     --texto-claro:        #FFF9F2;   /* letra clara sobre panel verde */
     --texto-blanco:       #FFFFFF;
-    --texto-sobre-claro:  #2F3A24;   /* letra sobre dorado/pistacho/rosa:
-                                        esos fondos NO cambian de noche,
-                                        así que esta letra tampoco */
+    --texto-sobre-claro:  #2F3A24;   /* letra sobre dorado/pistacho/rosa */
     --borde:              #E7DDD4;
 
-    /* acentos que de noche tienen que aclararse para poder leerse */
+    /* acentos */
     --acento-lectura:     #A85238;   /* precios, errores */
     --acento-exito:       #507843;   /* confirmaciones */
 
@@ -106,30 +70,10 @@
 
 /* ================================================================
    MODO OSCURO
-
-   color-scheme es la línea más importante de todo este bloque.
-   Sin ella, Chrome en Android ve una página que no declara tema
-   oscuro y la oscurece él mismo invirtiendo los colores a la
-   fuerza: por eso el sitio se veía con los verdes apagados, la
-   barra de arriba blanca y los botones de otro color. Al declarar
-   que la página sabe manejar los dos temas, Chrome deja de meter
-   mano y respeta estos colores. De paso, las casillas, el menú
-   desplegable y la barra de scroll salen oscuros por su cuenta.
-
-   La paleta no se inventa de cero: los cinco colores de la marca
-   son claros, y sobre un fondo oscuro por fin lucen. El dorado, el
-   pistacho y la terracota pasan a ser los protagonistas, que es
-   justo lo que no podían ser sobre el marfil.
-
-   El fondo no es negro sino un verde casi negro (#141A11): el negro
-   puro con letra blanca cansa la vista, y un verde profundo mantiene
-   la idea del jardín de noche.
    ================================================================ */
 @media (prefers-color-scheme: dark) {
     :root {
-        /* superficies: cada una un paso más clara que la anterior,
-           que es lo que da sensación de profundidad sin usar sombras
-           (una sombra negra sobre fondo negro no se ve). */
+        /* superficies */
         --fondo-pagina:       #141A11;
         --fondo-header:       #1C2318;
         --fondo-tarjeta:      #1E2619;
@@ -137,18 +81,18 @@
         --fondo-campo:        #28311F;
         --superficie-oscura:  #232C1C;
 
-        /* letra: blanco cálido, no blanco puro — brilla menos */
-        --texto-principal:    #EDE7DC;   /* 14.4:1 sobre el fondo */
-        --texto-secundario:   #AEA596;   /*  7.3:1 */
+        /* letra */
+        --texto-principal:    #EDE7DC;
+        --texto-secundario:   #AEA596;
         --texto-claro:        #EDE7DC;
         --texto-blanco:       #F5F1E8;
-        --texto-sobre-claro:  #17200F;   /* sigue oscuro, a propósito */
+        --texto-sobre-claro:  #17200F;
         --borde:              #39422F;
 
-        --acento-lectura:     #D88A76;   /*  5.8:1 sobre la tarjeta */
-        --acento-exito:       #B6CB78;   /*  8.8:1 */
+        --acento-lectura:     #D88A76;
+        --acento-exito:       #B6CB78;
 
-        /* de noche el botón se invierte: claro sobre fondo oscuro */
+        /* botones */
         --boton-fondo:        #B6CB78;
         --boton-texto:        #17200F;
         --boton-fondo-hover:  #F3B947;
@@ -159,26 +103,20 @@
         --sombra-panel: 0 18px 40px rgba(0, 0, 0, 0.55);
         --sombra-barra: 0 2px 14px rgba(0, 0, 0, 0.5);
 
-        /* el velo de la portada se oscurece para que la foto no
-           quede más brillante que el resto de la página */
         --velo-hero-1:  rgba(10, 14, 8, 0.64);
         --velo-hero-2:  rgba(10, 14, 8, 0.72);
     }
 
-    /* El logo es tinta oscura sobre fondo blanco. En modo claro el
-       mix-blend-mode: multiply le borra el blanco contra la barra
-       marfil; sobre un fondo oscuro ese mismo truco lo borraría a él.
-       Así que de noche se le quita la mezcla y se le pone su propia
-       tarjetica clara. */
+    /* Logo en tono marfil sin recuadro sobre el header oscuro */
     .logo-img {
-        mix-blend-mode: normal;
-        background-color: var(--texto-principal);
-        border-radius: 8px;
-        padding: 3px 5px;
+        filter: invert(1) sepia(18%) saturate(80%) brightness(96%);
+        mix-blend-mode: screen;
+        background-color: transparent;
+        padding: 0;
+        border-radius: 0;
     }
 
-    /* Las fotos a todo brillo encandilan sobre fondo oscuro.
-       Un punto menos de brillo las integra sin desteñirlas. */
+    /* Fotos un punto menos brillantes para integrarse al modo oscuro */
     .tarjeta-imagen,
     .actividad-imagen,
     .carrusel-img,
@@ -186,16 +124,12 @@
         filter: brightness(0.88);
     }
 
-    /* La terracota fuerte sobre fondo oscuro da 2.2:1 y no se lee;
-       estos dos botones pasan a la terracota clara con letra oscura. */
     .boton-red:hover,
     .boton-libro:hover {
         background-color: var(--terracota);
         color: var(--texto-sobre-claro);
     }
 
-    /* Los fondos translúcidos de los mensajes se calculan sobre
-       blanco; sobre fondo oscuro quedan lavados. */
     .mensaje-formulario.exito {
         background-color: rgba(182, 203, 120, 0.14);
     }
@@ -204,7 +138,6 @@
         background-color: rgba(216, 138, 118, 0.14);
     }
 
-    /* El velo del menú desplegable en celular */
     nav ul li {
         border-top-color: var(--borde);
     }
@@ -228,13 +161,11 @@ body {
     overflow-x: hidden;
 }
 
-/* Ninguna imagen se desborda de su contenedor en pantallas pequeñas */
 img {
     max-width: 100%;
     display: block;
 }
 
-/* Que se vea por dónde va el foco al navegar con el teclado */
 a:focus-visible,
 button:focus-visible,
 input:focus-visible,
@@ -244,17 +175,7 @@ textarea:focus-visible {
     outline-offset: 2px;
 }
 
-/* ENCABEZADO Y MENÚ SUPERIOR
-   El banner va en el verde oliva de la paleta (--verde-oliva) con la
-   letra en marfil. Esa combinación da 4.89:1 de contraste, que es lo
-   que pide la norma WCAG AA para texto normal (mínimo 4.5:1).
-
-   Sobre ese verde, el dorado y el pistacho se quedan en 2.9:1 y el
-   terracota en 1.05:1 — o sea, ilegibles. Por eso el menú ya no
-   cambia de color al pasar el mouse: en vez de eso le aparece un
-   subrayado dorado y la letra se queda en marfil. El subrayado es
-   decoración al lado de un texto que sí contrasta, así que la
-   legibilidad no depende del color. */
+/* ENCABEZADO Y MENÚ SUPERIOR */
 header {
     position: fixed;
     top: 0;
@@ -294,7 +215,7 @@ header {
     height: 42px;
     width: auto;
     object-fit: contain;
-    mix-blend-mode: multiply; /* Vuelve transparente el fondo blanco sobre la barra marfil */
+    mix-blend-mode: multiply;
 }
 
 nav ul {
@@ -310,8 +231,6 @@ nav ul li a {
     text-decoration: none;
     font-weight: 600;
     font-size: 0.92rem;
-    /* El borde transparente reserva el espacio del subrayado desde ya,
-       para que al pasar el mouse el texto no se mueva un pixel. */
     border-bottom: 2px solid transparent;
     padding-bottom: 2px;
     transition: var(--transicion-suave);
@@ -322,14 +241,12 @@ nav ul li a:focus-visible {
     border-bottom-color: var(--dorado);
 }
 
-/* El foco general del sitio es terracota, que sobre el verde del
-   banner no se ve (1.05:1). Aquí se cambia a dorado. */
 header a:focus-visible,
 header button:focus-visible {
     outline-color: var(--dorado);
 }
 
-/* Botón hamburguesa: sólo aparece en pantallas pequeñas */
+/* Botón hamburguesa */
 .menu-boton {
     display: none;
     background: none;
@@ -345,8 +262,6 @@ header button:focus-visible {
 /* PORTADA PRINCIPAL (HERO) */
 .hero-seccion {
     min-height: 90vh;
-    /* La capa de color va encima de la foto para que el texto se lea.
-       Sin ella, el letrero de neón compite con el título. */
     background:
         linear-gradient(var(--velo-hero-1), var(--velo-hero-2)),
         url('imagenes/portada-inicio.jpg') no-repeat center center/cover;
@@ -356,7 +271,7 @@ header button:focus-visible {
     align-items: center;
     text-align: center;
     color: var(--marfil);
-    padding: 90px 20px 60px;
+    padding: 110px 20px 60px;
 }
 
 .hero-seccion h1 {
@@ -365,20 +280,18 @@ header button:focus-visible {
     font-weight: 700;
     line-height: 1.05;
     margin-bottom: 18px;
-    color: var(--dorado);
+    color: var(--marfil);
     text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.45);
 }
 
 .hero-seccion p {
     font-size: clamp(1rem, 2.2vw, 1.2rem);
     max-width: 620px;
-    /* El texto de portada son dos párrafos: entre ellos va poco
-       espacio, y el grande se deja sólo antes del botón. */
     margin-bottom: 14px;
 }
 
 .hero-seccion p:last-of-type {
-    margin-bottom: 30px;
+    margin-bottom: 28px;
 }
 
 .boton-primario {
@@ -402,16 +315,140 @@ header button:focus-visible {
     box-shadow: 0 6px 14px rgba(47, 58, 36, 0.2);
 }
 
+/* ========================================================
+   BOTONES DEL HERO + SECCIÓN DINÁMICA DE PROPÓSITO
+   ======================================================== */
+
+.hero-botones {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 16px;
+    flex-wrap: wrap;
+    margin-top: 8px;
+}
+
+.hero-seccion .boton-primario,
+.hero-seccion .boton-secundario {
+    display: inline-block;
+    min-width: 210px;
+    text-align: center;
+    margin: 7px 8px;
+}
+
+.boton-secundario {
+    padding: 11px 28px;
+    border-radius: 30px;
+    background-color: rgba(255, 249, 242, 0.14);
+    color: var(--marfil);
+    border: 2px solid var(--marfil);
+    font-size: 1rem;
+    font-weight: 700;
+    text-decoration: none;
+    backdrop-filter: blur(4px);
+    transition: var(--transicion-suave);
+}
+
+.boton-secundario:hover {
+    background-color: var(--marfil);
+    color: var(--verde-oscuro);
+    transform: translateY(-2px);
+}
+
+.seccion-proposito {
+    background-color: var(--fondo-pagina);
+    padding: 56px 20px;
+    display: flex;
+    justify-content: center;
+}
+
+.proposito-caja {
+    max-width: 780px;
+    width: 100%;
+    background-color: var(--fondo-tarjeta);
+    border-radius: 20px;
+    padding: 36px 30px;
+    text-align: center;
+    border: 1px solid var(--borde);
+    border-top: 5px solid var(--terracota);
+    box-shadow: var(--sombra-suave);
+    animation: subirSuave 0.7s ease-out;
+}
+
+@keyframes subirSuave {
+    from { opacity: 0; transform: translateY(18px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.proposito-etiqueta {
+    display: block;
+    font-family: var(--fuente-titulos);
+    font-size: clamp(2.4rem, 5vw, 3.3rem);
+    font-weight: 700;
+    line-height: 1.1;
+    letter-spacing: 1px;
+    color: var(--texto-principal);
+    margin-bottom: 18px;
+}
+
+.proposito-etiqueta::after {
+    content: '';
+    display: block;
+    width: 65px;
+    height: 3px;
+    background-color: var(--terracota);
+    border-radius: 3px;
+    margin: 10px auto 0;
+}
+
+.proposito-texto {
+    font-size: 1.08rem;
+    line-height: 1.7;
+    color: var(--texto-secundario);
+    font-weight: 500;
+    max-width: 600px;
+    margin: 0 auto 24px;
+}
+
+.proposito-pilares {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.pilar-chip {
+    background-color: var(--fondo-suave);
+    color: var(--texto-principal);
+    border: 1px solid var(--terracota);
+    padding: 8px 20px;
+    border-radius: 30px;
+    font-weight: 700;
+    font-size: 0.92rem;
+    transition: var(--transicion-suave);
+}
+
+.pilar-chip:hover {
+    background-color: var(--terracota-fuerte);
+    color: var(--marfil);
+    border-color: var(--terracota-fuerte);
+    transform: translateY(-2px);
+}
+
 /* SECCIONES GENERALES */
 .contenedor-principal {
     max-width: 1200px;
     margin: 0 auto;
-    padding: 40px 20px 80px;
+    padding: 110px 20px 80px;
 }
 
 .seccion-bloque {
     margin-top: 80px;
-    scroll-margin-top: 90px;
+    scroll-margin-top: 100px;
+}
+
+.seccion-bloque:first-child {
+    margin-top: 0;
 }
 
 .seccion-titulo {
@@ -519,14 +556,13 @@ header button:focus-visible {
     font-weight: 600;
 }
 
-/* ACERCA DE NOSOTROS, MENÚ Y ACTIVIDADES */
 /* ACERCA DE NOSOTROS */
 .seccion-historia {
     background-color: var(--superficie-oscura);
     color: var(--texto-claro);
     padding: 55px 45px;
     border-radius: 18px;
-    border-left: 8px solid var(--dorado);
+    border-left: 8px solid var(--verde-pistacho);
     box-shadow: var(--sombra-panel);
     display: flex;
     flex-wrap: wrap;
@@ -596,8 +632,8 @@ header button:focus-visible {
     background-color: var(--dorado);
     color: var(--texto-sobre-claro);
 }
-/* MENÚ DE BEBIDAS Y COMIDAS */
 
+/* MENÚ DE BEBIDAS Y COMIDAS */
 .menu-columnas {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
@@ -625,15 +661,37 @@ header button:focus-visible {
 
 .lista-menu li {
     display: flex;
+    align-items: center;
     justify-content: space-between;
-    gap: 14px;
+    gap: 8px;
+    width: 100%;
+    box-sizing: border-box;
     padding: 12px 0;
+    margin-bottom: 15px;
     border-bottom: 1px dashed var(--borde);
+}
+
+.lista-menu li span {
+    min-width: 70px;
+}
+
+.selector-tamano {
+    flex: 1;
+    max-width: 150px;
+    padding: 5px;
+    font-size: 0.85rem;
+    text-overflow: ellipsis;
+    border: 1px solid var(--borde);
+    border-radius: 4px;
+    background-color: var(--fondo-campo);
+    color: var(--texto-principal);
 }
 
 .lista-menu li strong {
     color: var(--acento-lectura);
     white-space: nowrap;
+    min-width: 65px;
+    text-align: right;
 }
 
 /* Tarjetas de Actividades con botón a WhatsApp */
@@ -706,7 +764,7 @@ header button:focus-visible {
 }
 
 .boton-actividad-wa:hover {
-    background-color: var(--wa-fondo); /* verde de WhatsApp, oscurecido para que el texto blanco se lea */
+    background-color: var(--wa-fondo);
     transform: translateY(-2px);
 }
 
@@ -801,10 +859,6 @@ footer {
     margin-top: 80px;
 }
 
-/* Enlaces del pie: PQRS y Trabaja con nosotros.
-   El dorado sobre el verde oscuro del pie da 6.76:1, bastante más
-   de lo que pide la norma. El subrayado va desde el principio para
-   que se note que son enlaces y no títulos. */
 .pie-enlaces {
     display: flex;
     flex-wrap: wrap;
@@ -815,20 +869,67 @@ footer {
 }
 
 .pie-enlaces a {
-    color: var(--dorado);
-    text-decoration: underline;
-    text-underline-offset: 4px;
-    font-weight: 700;
-    font-size: 0.95rem;
+    color: var(--marfil);
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    padding: 6px 16px;
+    border-radius: 20px;
+    font-size: 0.88rem;
+    font-weight: 600;
+    text-decoration: none;
     transition: var(--transicion-suave);
 }
 
 .pie-enlaces a:hover {
     color: var(--verde-pistacho);
+    border-color: var(--verde-pistacho);
 }
 
 footer a:focus-visible {
     outline-color: var(--dorado);
+}
+
+/* ========================================================
+   FOOTER: REDES Y UBICACIÓN
+   ======================================================== */
+
+.footer-redes {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 14px;
+}
+
+.footer-redes a {
+    color: var(--marfil);
+    border: 1px solid rgba(255, 192, 203, 0.35);
+    padding: 6px 16px;
+    border-radius: 20px;
+    font-size: 0.88rem;
+    font-weight: 600;
+    text-decoration: none;
+    transition: var(--transicion-suave);
+}
+
+.footer-redes a:hover {
+    background-color: var(--verde-pistacho);
+    color: var(--verde-oscuro);
+    border-color: var(--verde-pistacho);
+}
+
+.footer-ubicacion {
+    margin-bottom: 16px;
+    font-size: 0.92rem;
+}
+
+.footer-ubicacion a {
+    color: var(--rosa-pastel);
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.footer-ubicacion a:hover {
+    text-decoration: underline;
 }
 
 /* Párrafo de entrada de una página de formulario */
@@ -839,9 +940,6 @@ footer a:focus-visible {
     color: var(--texto-secundario);
 }
 
-/* Casilla de autorización de datos: la casilla a la izquierda y el
-   texto al lado, no debajo. align-items a flex-start para que con
-   dos renglones la casilla quede arriba y no en la mitad. */
 .campo-casilla {
     display: flex;
     align-items: flex-start;
@@ -863,9 +961,6 @@ footer a:focus-visible {
     cursor: pointer;
 }
 
-/* El botón de "Examinar" del campo de archivo lo dibuja el sistema
-   operativo y no se puede estilizar; lo que sí se puede es la caja
-   que lo contiene, para que combine con los demás campos. */
 .formulario-reserva input[type="file"] {
     padding: 10px 12px;
     cursor: pointer;
@@ -884,7 +979,6 @@ footer a:focus-visible {
     cursor: pointer;
 }
 
-/* Respuesta del formulario (radicado, error, confirmación) */
 .mensaje-formulario {
     text-align: center;
     font-weight: 600;
@@ -911,7 +1005,6 @@ footer a:focus-visible {
     padding: 14px 16px;
 }
 
-/* Botón de enviar mientras está procesando */
 .boton-primario:disabled {
     opacity: 0.6;
     cursor: wait;
@@ -920,9 +1013,6 @@ footer a:focus-visible {
 
 /* ==========================================
    BUZÓN DEL PANEL DE ADMIN
-   Cada PQRS y cada postulación es un <details>: el resumen se ve
-   siempre y el detalle sólo al hacer clic, para que una lista larga
-   siga siendo manejable.
    ========================================== */
 .nota-admin {
     font-size: 0.85rem;
@@ -964,10 +1054,6 @@ footer a:focus-visible {
     margin-bottom: 6px;
 }
 
-/* El mensaje lo escribió un visitante: puede venir con saltos de
-   línea y con palabras larguísimas sin espacios. pre-line respeta
-   los saltos y overflow-wrap evita que una palabra kilométrica
-   estire la tarjeta. */
 .solicitud-mensaje {
     white-space: pre-line;
     overflow-wrap: anywhere;
@@ -1058,9 +1144,6 @@ footer a:focus-visible {
 
 /* ==========================================
    RESPONSIVE
-   El menú tiene siete enlaces: en pantallas angostas no caben al
-   lado del logo, así que por debajo de 900px se guardan detrás del
-   botón hamburguesa.
    ========================================== */
 @media (max-width: 900px) {
     .menu-boton {
@@ -1083,16 +1166,12 @@ footer a:focus-visible {
         padding: 10px 0 6px;
     }
 
-    /* La clase la pone y la quita logica.js al tocar el botón */
     nav ul.abierto {
         display: flex;
     }
 
     nav ul li {
         width: 100%;
-        /* Línea clara translúcida: la --linea-tenue original se hizo
-           para fondos claros y sobre el verde del banner queda casi
-           blanca. */
         border-top: 1px solid rgba(255, 249, 242, 0.22);
     }
 
@@ -1118,11 +1197,15 @@ footer a:focus-visible {
 
 @media (max-width: 600px) {
     .contenedor-principal {
-        padding: 20px 16px 50px;
+        padding: 115px 16px 50px;
     }
 
     .seccion-bloque {
         margin-top: 55px;
+    }
+
+    .seccion-bloque:first-child {
+        margin-top: 0;
     }
 
     .logo-contenedor {
@@ -1131,7 +1214,7 @@ footer a:focus-visible {
 
     .hero-seccion {
         min-height: 78vh;
-        padding: 100px 18px 50px;
+        padding: 115px 18px 50px;
     }
 
     .formulario-reserva {
@@ -1162,7 +1245,6 @@ footer a:focus-visible {
     }
 }
 
-/* Respeta a quien pidió menos animación en su sistema */
 @media (prefers-reduced-motion: reduce) {
     html {
         scroll-behavior: auto;
@@ -1173,37 +1255,6 @@ footer a:focus-visible {
         transition-duration: 0.01ms !important;
         animation-duration: 0.01ms !important;
     }
-}
-
-/* Selector de bebida y tamaño en el menú de mesa*/
-.lista-menu li {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 8px;
-    width: 100%;
-    box-sizing: border-box;
-    margin-bottom: 15px; /* Da un poco de respiro entre bebidas */
-}
-
-.lista-menu li span {
-    min-width: 70px; /* Evita que "Té Rojo" se parta en dos líneas */
-}
-
-.selector-tamano {
-    flex: 1; /* Permite que el selector crezca o se encoja de forma flexible */
-    max-width: 150px; /* Evita que sea demasiado ancho en pantallas grandes */
-    padding: 5px;
-    font-size: 0.85rem;
-    text-overflow: ellipsis;
-    border: 1px solid var(--borde);
-    border-radius: 4px;
-}
-
-.lista-menu li strong {
-    white-space: nowrap; /* Impide que el precio se separe (ej. que el $ quede arriba y el número abajo) */
-    min-width: 65px;
-    text-align: right;
 }
 
 /* ==========================================
@@ -1246,12 +1297,11 @@ footer a:focus-visible {
     background: var(--fondo-tarjeta);
     border-radius: 18px;
     padding: 40px 45px 30px;
-    /* Efecto de lomo de libro a la izquierda y hojas a la derecha */
     border-left: 10px solid var(--verde-pistacho);
-    box-shadow: 
+    box-shadow:
         var(--sombra-suave),
-        6px 6px 0px #F2E5E2,
-        12px 12px 0px #E7DDD4;
+        6px 6px 0px var(--fondo-suave),
+        12px 12px 0px var(--borde);
     position: relative;
 }
 
@@ -1580,6 +1630,7 @@ footer a:focus-visible {
     border-radius: 8px;
     border: 1px solid var(--borde);
     background: var(--fondo-campo);
+    color: var(--texto-principal);
     font-weight: 600;
 }
 
@@ -1588,6 +1639,7 @@ footer a:focus-visible {
     border-radius: 8px;
     border: 1px solid var(--borde);
     background: var(--fondo-campo);
+    color: var(--texto-principal);
     font-size: 0.92rem;
     flex: 1;
     min-width: 210px;
@@ -1656,6 +1708,7 @@ footer a:focus-visible {
     color: var(--texto-principal);
     font-weight: 600;
 }
+
 /* ==========================================================
    BUSCADOR DEL MENÚ
    ========================================================== */
@@ -1681,9 +1734,6 @@ footer a:focus-visible {
     outline: none;
 }
 
-/* El navegador dibuja su propia equis en los campos de búsqueda,
-   pero en Firefox no existe y en Safari es diminuta. Se quita la
-   del sistema y se pone una propia, igual en todos. */
 .buscador-menu input[type="search"]::-webkit-search-cancel-button {
     -webkit-appearance: none;
     appearance: none;
@@ -1763,9 +1813,6 @@ footer a:focus-visible {
     gap: 8px;
 }
 
-/* Cada franja es un <button>: así se puede usar con el teclado y
-   los lectores de pantalla la anuncian como algo pulsable, cosa
-   que un <div> con onclick no hace. */
 .franja {
     display: flex;
     flex-wrap: wrap;
@@ -1810,8 +1857,6 @@ footer a:focus-visible {
     white-space: nowrap;
 }
 
-/* Cuando quedan pocos cupos cambia el color, pero el texto también
-   dice "¡Último cupo!": el color solo no puede llevar el mensaje. */
 .franja-cupos.pocos {
     background-color: var(--dorado);
 }
@@ -1890,8 +1935,6 @@ footer a:focus-visible {
     text-align: center;
 }
 
-/* Mientras el panel está abierto, el fondo no se desplaza:
-   si no, al hacer scroll se mueve la página de atrás. */
 body.sin-scroll {
     overflow: hidden;
 }
@@ -1984,9 +2027,6 @@ body.sin-scroll {
 
 /* ==========================================================
    PÁGINA DE LA POLÍTICA DE DATOS
-   Texto largo para leer: columna angosta (unos 70 caracteres
-   por renglón) y renglones separados, que es lo que hace que
-   un documento así no canse.
    ========================================================== */
 .documento-legal {
     max-width: 68ch;
@@ -2035,8 +2075,6 @@ body.sin-scroll {
     text-underline-offset: 3px;
 }
 
-/* Cada bloque de "qué pedimos / para qué" va enmarcado, para que
-   se distinga de un vistazo de qué formulario habla. */
 .tabla-legal {
     background-color: var(--fondo-suave);
     border-radius: 12px;
@@ -2065,7 +2103,6 @@ body.sin-scroll {
     margin-top: 30px;
 }
 
-/* El enlace dentro de la casilla de autorización */
 .campo-casilla a {
     color: var(--acento-lectura);
     text-decoration: underline;
@@ -2074,5 +2111,68 @@ body.sin-scroll {
 @media (max-width: 600px) {
     .documento-legal {
         padding: 26px 20px 30px;
+    }
+}
+
+/* ========================================================
+   MODO OSCURO: BOTONES DEL HERO Y "NUESTRA ESENCIA"
+   ======================================================== */
+@media (prefers-color-scheme: dark) 
+{
+    .hero-seccion .boton-primario {
+        background-color: var(--dorado);
+        color: var(--texto-sobre-claro);
+        border: 2px solid var(--dorado);
+    }
+
+    .hero-seccion .boton-primario:hover {
+        background-color: var(--terracota);
+        border-color: var(--terracota);
+        color: var(--texto-sobre-claro);
+    }
+
+    .hero-seccion .boton-secundario {
+        background-color: rgba(20, 26, 17, 0.55);
+        color: var(--texto-claro);
+        border: 2px solid var(--texto-claro);
+    }
+
+    .hero-seccion .boton-secundario:hover {
+        background-color: var(--texto-claro);
+        color: var(--texto-sobre-claro);
+    }
+
+    .proposito-caja {
+        border-top-color: var(--verde-pistacho);
+    }
+
+    .proposito-etiqueta {
+        color: var(--rosa-pastel);
+    }
+
+    .pilar-chip {
+        background-color: rgba(216, 138, 118, 0.14);
+        color: var(--texto-principal);
+        border-color: var(--rosa-pastel);
+    }
+
+    .pilar-chip:hover {
+        background-color: var(--rosa-pastel);
+        color: var(--texto-sobre-claro);
+        border-color: var(--rosa-pastel);
+    }
+
+    .proposito-etiqueta::after {
+        background-color: var(--verde-pistacho);
+    }
+}
+
+/* ========================================================
+   MODO OSCURO: LOGO
+   ======================================================== */
+@media (prefers-color-scheme: dark) {
+    .logo-img {
+        filter: invert(1) sepia(18%) saturate(80%) brightness(96%);
+        mix-blend-mode: screen;
     }
 }
