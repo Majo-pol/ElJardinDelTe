@@ -598,11 +598,92 @@
         caja.className = 'mensaje-formulario ' + (tipo || '');
     }
 
+    // ========================================================
+    //  EVIDENCIAS DE UNA PQRS
+    // ========================================================
+    const MAX_EVIDENCIAS = 3;
+    const TAMANO_MAXIMO_EVIDENCIA = 5 * 1024 * 1024;   // 5 MB
+    const EXTENSIONES_EVIDENCIA = ['.jpg', '.jpeg', '.png', '.webp', '.heic', '.pdf'];
+
+    // Devuelve un texto con el problema, o null si los archivos sirven.
+    function revisarEvidencias(archivos) {
+        if (archivos.length > MAX_EVIDENCIAS) {
+            return 'Puedes adjuntar máximo ' + MAX_EVIDENCIAS + ' archivos. ' +
+                   'Escogiste ' + archivos.length + '.';
+        }
+        for (let i = 0; i < archivos.length; i++) {
+            const a = archivos[i];
+            const nombre = a.name.toLowerCase();
+            const sirve = EXTENSIONES_EVIDENCIA.some(function (ext) {
+                return nombre.endsWith(ext);
+            });
+            if (!sirve) {
+                return '«' + a.name + '» no es una imagen ni un PDF.';
+            }
+            if (a.size > TAMANO_MAXIMO_EVIDENCIA) {
+                return '«' + a.name + '» pesa ' + (a.size / 1024 / 1024).toFixed(1) +
+                       ' MB y el máximo son 5 MB.';
+            }
+        }
+        return null;
+    }
+
+    // El nombre original puede traer tildes, espacios o eñes que rompen
+    // la ruta, así que dentro del bucket se guarda con un nombre neutro.
+    // El original queda aparte, en la columna "nombre".
+    function rutaParaEvidencia(radicado, nombreOriginal) {
+        const punto = nombreOriginal.lastIndexOf('.');
+        const extension = punto > -1 ? nombreOriginal.slice(punto).toLowerCase() : '.jpg';
+        const unico = Date.now() + '-' + Math.random().toString(36).slice(2, 8);
+        return radicado + '/' + unico + extension;
+    }
+
+    // Sube los adjuntos y registra cada uno. Devuelve cuántos fallaron.
+    async function subirEvidencias(radicado, archivos) {
+        let fallaron = 0;
+
+        for (let i = 0; i < archivos.length; i++) {
+            const archivo = archivos[i];
+            const ruta = rutaParaEvidencia(radicado, archivo.name);
+
+            const { error: errSubida } = await clienteSupabase
+                .storage.from('evidencias-pqrs')
+                .upload(ruta, archivo, { contentType: archivo.type, upsert: false });
+
+            if (errSubida) {
+                console.error('[El Jardín del Té] Falló subir la evidencia:', errSubida);
+                fallaron = fallaron + 1;
+                continue;
+            }
+
+            const { error: errFila } = await clienteSupabase
+                .from('pqrs_archivos')
+                .insert([{
+                    radicado: radicado,
+                    ruta: ruta,
+                    nombre: archivo.name,
+                    tipo: archivo.type || null,
+                    bytes: archivo.size
+                }]);
+
+            if (errFila) {
+                console.error('[El Jardín del Té] Falló registrar la evidencia:', errFila);
+                // El archivo quedó arriba pero sin registro: nadie lo
+                // vería nunca, así que se borra para no dejar basura.
+                await clienteSupabase.storage.from('evidencias-pqrs').remove([ruta]);
+                fallaron = fallaron + 1;
+            }
+        }
+
+        return fallaron;
+    }
+
     function activarFormularioPQRS() {
         const formulario = document.getElementById('form-pqrs');
         if (!formulario) return;
 
         const boton = document.getElementById('pqrs-enviar');
+        const campoArchivos = document.getElementById('pqrs-archivos');
 
         formulario.addEventListener('submit', async function (evento) {
             evento.preventDefault();
@@ -610,6 +691,15 @@
             if (typeof clienteSupabase === 'undefined' || !clienteSupabase) {
                 responderEnFormulario('pqrs-resultado',
                     'No hay conexión con la base de datos. Escríbenos por WhatsApp mientras lo revisamos.', 'error');
+                return;
+            }
+
+            // Los adjuntos se revisan ANTES de guardar nada: no tiene
+            // sentido radicar y después avisar que el archivo no servía.
+            const archivos = campoArchivos ? Array.prototype.slice.call(campoArchivos.files) : [];
+            const problema = revisarEvidencias(archivos);
+            if (problema) {
+                responderEnFormulario('pqrs-resultado', problema, 'error');
                 return;
             }
 
@@ -628,21 +718,39 @@
                 autoriza_datos: document.getElementById('pqrs-autoriza').checked
             };
 
+            // La PQRS se guarda PRIMERO y los adjuntos después. El orden
+            // importa: lo que no se puede perder es la queja. Si falla un
+            // archivo, la solicitud igual quedó radicada y se le avisa;
+            // al revés, un archivo huérfano no le sirve a nadie.
             const { error } = await clienteSupabase.from('pqrs').insert([solicitud]);
 
-            boton.disabled = false;
-            boton.textContent = 'Radicar solicitud';
-
             if (error) {
+                boton.disabled = false;
+                boton.textContent = 'Radicar solicitud';
                 responderEnFormulario('pqrs-resultado',
                     explicarError('radicar la PQRS', error), 'error');
                 return;
             }
 
+            let fallaron = 0;
+            if (archivos.length) {
+                boton.textContent = 'Subiendo evidencias...';
+                fallaron = await subirEvidencias(radicado, archivos);
+            }
+
+            boton.disabled = false;
+            boton.textContent = 'Radicar solicitud';
             formulario.reset();
-            responderEnFormulario('pqrs-resultado',
-                '¡Listo! Tu solicitud quedó radicada con el número ' + radicado +
-                '. Guárdalo: con ese número puedes preguntarnos por tu caso.', 'exito');
+
+            let mensaje = '¡Listo! Tu solicitud quedó radicada con el número ' + radicado +
+                          '. Guárdalo: con ese número puedes preguntarnos por tu caso.';
+            if (fallaron > 0) {
+                mensaje += ' Eso sí, ' + (fallaron === 1 ? 'un archivo no se pudo subir'
+                                                        : fallaron + ' archivos no se pudieron subir') +
+                           '. Tu solicitud ya está registrada; si quieres mándanos las fotos ' +
+                           'por WhatsApp con ese número.';
+            }
+            responderEnFormulario('pqrs-resultado', mensaje, fallaron ? 'error' : 'exito');
             mostrarMensajeFlotante('Solicitud radicada: ' + radicado);
         });
     }

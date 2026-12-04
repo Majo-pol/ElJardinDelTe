@@ -2076,3 +2076,32 @@ body.sin-scroll {
         padding: 26px 20px 30px;
     }
 }
+
+/* ==========================================================
+   AYUDAS Y AVISOS DENTRO DE UN FORMULARIO
+   ========================================================== */
+.ayuda-campo {
+    font-size: 0.84rem;
+    color: var(--texto-secundario);
+    line-height: 1.5;
+    margin: -8px 0 0;
+}
+
+/* El aviso de no subir cédulas ni fotos de terceros: va marcado
+   con una línea de color para que no se lea como relleno. */
+.aviso-campo {
+    font-size: 0.82rem;
+    color: var(--texto-secundario);
+    line-height: 1.5;
+    margin: -6px 0 0;
+    padding-left: 11px;
+    border-left: 3px solid var(--dorado);
+}
+
+/* Los nombres de archivo adjunto pueden ser largos */
+.acciones-fila-admin .btn-mini-editar {
+    max-width: 260px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}

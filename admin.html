@@ -243,6 +243,15 @@
                 <div class="menu-columnas">
                     <div class="menu-categoria" style="box-shadow: none; background: var(--fondo-campo);">
                         <h3>PQRS recibidas</h3>
+                        <div class="filtro-categoria-admin">
+                            <select id="filtro-pqrs-admin">
+                                <option value="activas">Activas (sin archivar)</option>
+                                <option value="Recibida">Solo sin atender</option>
+                                <option value="Atendida">Solo atendidas</option>
+                                <option value="Archivada">Archivadas</option>
+                                <option value="todas">Todas</option>
+                            </select>
+                        </div>
                         <p class="nota-admin" id="contador-pqrs">Cargando...</p>
                         <div id="lista-admin-pqrs"></div>
                     </div>

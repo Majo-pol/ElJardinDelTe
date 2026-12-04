@@ -410,30 +410,48 @@
     async function cargarPQRS() {
         const contenedor = document.getElementById('lista-admin-pqrs');
         const contador = document.getElementById('contador-pqrs');
+        const filtro = document.getElementById('filtro-pqrs-admin');
+        if (!contenedor) return;
         contenedor.textContent = '';
 
-        const { data, error } = await clienteSupabase
-            .from('pqrs')
-            .select('*')
-            .order('creado_en', { ascending: false });
+        let consulta = clienteSupabase.from('pqrs').select('*');
+        const cual = filtro ? filtro.value : 'activas';
+        // "activas" es lo que uno quiere ver al abrir el panel: todo
+        // menos lo archivado. Archivar no borra, solo quita de en medio.
+        if (cual === 'activas') consulta = consulta.neq('estado', 'Archivada');
+        else if (cual !== 'todas') consulta = consulta.eq('estado', cual);
+
+        const { data, error } = await consulta.order('creado_en', { ascending: false });
 
         if (error) {
             contador.textContent = 'No se pudo cargar PQRS.';
             return;
         }
         if (!data || data.length === 0) {
-            contador.textContent = 'Todavía no hay solicitudes.';
+            contador.textContent = 'No hay solicitudes en este filtro.';
             return;
         }
 
+        // Los adjuntos de todas las PQRS de un solo viaje, en vez de
+        // una consulta por cada una.
+        const adjuntosPorRadicado = {};
+        const { data: adjuntos } = await clienteSupabase
+            .from('pqrs_archivos').select('*').order('creado_en');
+        (adjuntos || []).forEach(function (a) {
+            if (!adjuntosPorRadicado[a.radicado]) adjuntosPorRadicado[a.radicado] = [];
+            adjuntosPorRadicado[a.radicado].push(a);
+        });
+
         const pendientes = data.filter(function (s) { return s.estado === 'Recibida'; }).length;
-        contador.textContent = data.length + ' en total · ' + pendientes + ' sin atender';
+        contador.textContent = data.length + ' en este filtro' +
+            (pendientes ? ' · ' + pendientes + ' sin atender' : '');
 
         data.forEach(function (s) {
+            const misArchivos = adjuntosPorRadicado[s.radicado] || [];
             const caja = filaPlegable(
-                s.tipo + ' — ' + s.nombre,
-                s.radicado + ' · ' + fechaBonita(s.creado_en) +
-                (s.estado === 'Recibida' ? ' · SIN ATENDER' : ' · Atendida')
+                s.tipo + ' — ' + s.nombre + (misArchivos.length ? '  📎' + misArchivos.length : ''),
+                s.radicado + ' · ' + fechaBonita(s.creado_en) + ' · ' +
+                (s.estado === 'Recibida' ? 'SIN ATENDER' : s.estado)
             );
 
             caja.appendChild(lineaDato('Correo', s.correo));
@@ -444,28 +462,87 @@
             mensaje.textContent = s.mensaje;
             caja.appendChild(mensaje);
 
-            if (s.estado === 'Recibida') {
-                const btn = document.createElement('button');
-                btn.textContent = 'Marcar como atendida';
-                btn.className = 'etiqueta-sitio';
-                btn.style.cursor = 'pointer';
-                btn.style.border = 'none';
-                btn.onclick = async function () {
-                    btn.disabled = true;
-                    const { error: err } = await clienteSupabase
-                        .from('pqrs')
-                        .update({ estado: 'Atendida' })
-                        .eq('id', s.id);
-                    if (err) {
+            if (misArchivos.length) {
+                const titulo = document.createElement('p');
+                titulo.className = 'nota-admin';
+                titulo.textContent = 'Evidencias adjuntas:';
+                caja.appendChild(titulo);
+
+                const fila = document.createElement('div');
+                fila.className = 'acciones-fila-admin';
+                misArchivos.forEach(function (a) {
+                    const btn = botonMini('📎 ' + a.nombre, 'Abrir evidencia', async function () {
+                        // El bucket es privado: no hay enlace fijo. Se pide
+                        // uno firmado que sirve 60 segundos, para que la
+                        // foto de un cliente no quede en una URL reenviable.
+                        btn.disabled = true;
+                        const { data: firmado, error: errF } = await clienteSupabase
+                            .storage.from('evidencias-pqrs').createSignedUrl(a.ruta, 60);
                         btn.disabled = false;
-                        notificar('No se pudo actualizar');
-                        return;
-                    }
+                        if (errF || !firmado) { notificar('No se pudo abrir el archivo'); return; }
+                        window.open(firmado.signedUrl, '_blank', 'noopener');
+                    });
+                    fila.appendChild(btn);
+                });
+                caja.appendChild(fila);
+            }
+
+            const acciones = document.createElement('div');
+            acciones.className = 'acciones-fila-admin';
+
+            if (s.estado === 'Recibida') {
+                acciones.appendChild(botonMini('Marcar como atendida', 'Atendida', async function () {
+                    const { error: err } = await clienteSupabase
+                        .from('pqrs').update({ estado: 'Atendida' }).eq('id', s.id);
+                    if (err) { notificar('No se pudo actualizar'); return; }
                     notificar('PQRS ' + s.radicado + ' marcada como atendida');
                     cargarPQRS();
-                };
-                caja.appendChild(btn);
+                }, 'btn-mini-editar'));
             }
+
+            if (s.estado !== 'Archivada') {
+                acciones.appendChild(botonMini('Archivar', 'Sacarla de la lista sin borrarla',
+                  async function () {
+                    const { error: err } = await clienteSupabase
+                        .from('pqrs').update({ estado: 'Archivada' }).eq('id', s.id);
+                    if (err) { notificar('No se pudo archivar'); return; }
+                    notificar('PQRS ' + s.radicado + ' archivada');
+                    cargarPQRS();
+                }, 'btn-mini-editar'));
+            } else {
+                acciones.appendChild(botonMini('Desarchivar', 'Devolverla a la lista',
+                  async function () {
+                    const { error: err } = await clienteSupabase
+                        .from('pqrs').update({ estado: 'Atendida' }).eq('id', s.id);
+                    if (err) { notificar('No se pudo desarchivar'); return; }
+                    cargarPQRS();
+                }, 'btn-mini-editar'));
+            }
+
+            acciones.appendChild(botonMini('Eliminar', 'Solo para pruebas, spam o si el titular lo pide',
+              async function () {
+                // Se avisa en serio: una PQRS borrada es la prueba de que
+                // ustedes respondieron, y no se puede recuperar.
+                const aviso = '¿Eliminar DEFINITIVAMENTE la PQRS ' + s.radicado + ' de ' + s.nombre + '?\n\n' +
+                    'Esto no se puede deshacer y se pierde la constancia de que fue atendida.\n' +
+                    'Para ordenar el buzón usa "Archivar", que la guarda igual.\n\n' +
+                    'Eliminar solo si es una prueba, es spam, o la persona pidió que borraran sus datos.';
+                if (!window.confirm(aviso)) return;
+
+                // Primero los archivos del bucket: al borrar la PQRS la
+                // base borra sus filas en cascada, y después ya no habría
+                // forma de saber qué archivos quedaron sueltos.
+                if (misArchivos.length) {
+                    await clienteSupabase.storage.from('evidencias-pqrs')
+                        .remove(misArchivos.map(function (a) { return a.ruta; }));
+                }
+                const { error: err } = await clienteSupabase.from('pqrs').delete().eq('id', s.id);
+                if (err) { notificar('No se pudo eliminar'); return; }
+                notificar('PQRS ' + s.radicado + ' eliminada');
+                cargarPQRS();
+            }, 'btn-mini-borrar'));
+
+            caja.appendChild(acciones);
             contenedor.appendChild(caja);
         });
     }
@@ -1224,6 +1301,9 @@
             caja.appendChild(caja2);
         });
     }
+
+    const filtroPQRS = document.getElementById('filtro-pqrs-admin');
+    if (filtroPQRS) filtroPQRS.addEventListener('change', cargarPQRS);
 
     const filtroReservas = document.getElementById('filtro-reservas-admin');
     if (filtroReservas) filtroReservas.addEventListener('change', cargarReservas);
